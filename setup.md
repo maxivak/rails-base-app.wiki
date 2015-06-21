@@ -25,6 +25,19 @@ production:
 ```
 
 
+## General
+
+set your app name
+
+```ruby
+# config/application.rb
+
+    #
+    config.SITE_NAME = 'myapp'
+    config.redis_prefix = 'myapp'
+
+```
+
 ## Locale
 
 Set default locale, time zone
