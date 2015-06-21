@@ -3,7 +3,8 @@
 
 # Install
 
-
+# Setup 
+* [Setup](setup)
 
 ***
 
