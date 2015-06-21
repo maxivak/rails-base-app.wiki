@@ -1,5 +1,14 @@
 # Rails template application
 
 
-# Topics
+# Install
 
+
+
+***
+
+# Topics
+* Errors handling
+
+
+## Deployment
