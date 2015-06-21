@@ -1,7 +1,10 @@
 # Rails template application
 
 
-# Install
+# Installation
+
+* [Installation](installation)
+
 
 # Setup 
 * [Setup](setup)
