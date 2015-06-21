@@ -1,3 +1,30 @@
+## Config
+
+set secrets, db user and password
+```ruby
+# config/secrets.yml
+
+
+development:
+  secret_key_base: YourKeyHere
+
+  db: my_cms_tpl
+  db_user: root
+  db_password:
+
+test:
+ ..
+beta:
+ ..
+  admin_pwd: betapass
+
+production:
+  ..
+
+
+```
+
+
 ## Locale
 
 Set default locale, time zone
