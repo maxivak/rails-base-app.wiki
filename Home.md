@@ -11,8 +11,8 @@
 
 ***
 
-# Topics
-* Errors handling
+# Features
+* [Error handling](error-handling)
 
 
 ## Deployment
