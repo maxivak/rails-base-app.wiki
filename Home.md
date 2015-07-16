@@ -9,6 +9,10 @@
 # Setup 
 * [Setup](setup)
 
+# Checklist
+* [Checklist](checklist)
+
+
 ***
 
 # Features
