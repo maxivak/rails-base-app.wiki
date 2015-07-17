@@ -257,7 +257,7 @@ git commit -m "my changes"
 git push origin production-shared
 ```
 
-Update shared folder on the server:
+Update shared folder on the server - run capistrano task from the app folder:
 ```
 cap production mysync:update_server_shared
 ```
