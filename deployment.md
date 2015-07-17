@@ -232,6 +232,23 @@ cap production deploy
 
 ### Issues
 
+* If you get this error
+```
+DEBUG [6692d638]      cannot access /var/www/apps/tpl_demo/releases/20150717052152/public/assets/manifest*.*
+DEBUG [6692d638]        : No such file or directory
+```
+
+to fix this run the commands on server:
+```
+cd /var/www/apps/mysite/releases/_release_id/
+
+rake assets:precompile RAILS_ENV=production
+
+```
+
+run again 'cap production deploy'.
+
+
 ## Sync shared data
 
 ### Get from server
