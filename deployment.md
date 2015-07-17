@@ -60,15 +60,17 @@ Create empty branch 'production-shared':
 git checkout --orphan production-shared
 ```
 
-Add remote repository to you local git:
-```bash
-git remote add origin ssh://myserver.com/repos/reponame.git
-```
+
 
 ### Remote repository
 Create a repository from which app will be deployed.
 It can be on Github, your server with git, or it can be placed on the same server where the app is located.
 
+
+Add remote repository to you local git:
+```bash
+git remote add origin ssh://myserver.com/repos/reponame.git
+```
 
 
 ## Capistrano
