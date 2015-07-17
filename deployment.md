@@ -101,26 +101,28 @@ Find more features for deployment [here](https://github.com/maxivak/deploy-rails
 
 
 ### shared files/directories
-Some files and folders should be shared. Like 'config/database.yml' or 'log/'.
+Some files and folders should be shared. 
+These are config files (like 'config/database.yml' or 'log/') or files/folders which should not be overwritten by local version of app.
 
-Some files and folders should not be overwritten by local version of app.
 If OptimaCMS is used than files in 'app/views' folder can be edited by web site administrator on server.
-We should prevent overwriting such files by our local version while we should allow
+
+We should prevent overwriting such files by our local version while deploying. Also we should be able to update that files from the local version of app.
 
 Specify such files and folders in `config/deploy.rb`:
 ```ruby
 # Add necessary files and directories which can be changed on server.
-my_shared_dirs = %W{config config/environments/#{fetch(:stage)} public/system public/uploads public/img app/views}
-my_shared_files = %W{config/database.yml config/secrets.yml config/environments/#{fetch(:stage)}.rb }
+my_config_dirs = %W{config config/environments/#{fetch(:stage)}}
+my_app_dirs = %W{public/system public/uploads public/img app/views}
+my_config_files = %W{config/database.yml config/secrets.yml config/environments/#{fetch(:stage)}.rb }
 
 
 # do not change below
 set :linked_dirs, fetch(:linked_dirs, []).push('bin', 'log', 'tmp/pids', 'tmp/cache', 'tmp/sockets', 'vendor/bundle')
-set :linked_dirs, fetch(:linked_dirs) + my_shared_dirs
-set :linked_files, fetch(:linked_files, []) + my_shared_files
+set :linked_dirs, fetch(:linked_dirs) + my_config_dirs+my_app_dirs
+set :linked_files, fetch(:linked_files, []) + my_config_files
 
-set :config_dirs, my_shared_dirs
-set :config_files, my_shared_files
+set :config_dirs,  my_config_dirs+my_app_dirs
+set :config_files, my_config_files
 
 ```
 
@@ -170,3 +172,5 @@ cap production deploy:copy_config_files
 
 
 ## Deploy
+
+## Sync shared data
