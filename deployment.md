@@ -147,7 +147,14 @@ git checkout -b production-shared
 ```
 
 Copy necessary files.
-If you have `my_app_dirs = %W{public/system public/uploads public/img app/views}` then copy 'app/views' from the main site.
+
+We have `my_app_dirs = %W{public/system public/uploads public/img app/views}` then copy 'app/views' from the main site.
+
+**.gitignore**
+Modify '.gitignore' in the shared repository to exclude files/folders you don't want to be syncing.
+For example, if you have photos uploaded by users stored in '/var/www/apps/mysite/shared/public/photos' and you don't want to store them in the remote repository then include '/public/photos' in '.gitignore'.
+Or if you have images stored 'public/img' and you want to upload them from your local version to the server, then do not include this folder in '.gitignore'.
+
 
 Edit `.gitignore` for the shared folder appropriately:
 ```ruby
@@ -196,14 +203,7 @@ It will:
 
 The 'shared' folder will store data in 'production-shared' branch.
 
-Modify '.gitignore' in 'shared' folder to exclude files/folders you don't want to be syncing.
-For example, if you have photos uploaded by users stored in '/var/www/apps/mysite/shared/public/photos' and you don't want to store them in the remote repository then include '/public/photos' in '.gitignore'.
-Or if you have images stored 'public/img' and you want to upload them from your local version to the server, then do not include this folder in '.gitignore'.
-
-
 Edit '/var/www/apps/mysite/shared/.gitignore' - see `.gitignore` for shared folder on local machine.
-
-
 
 
 ## Deploy init
