@@ -3,7 +3,7 @@
 
 ## Prerequisites
 Create virtual host / server on Apache/Nginx before deployment. 
-Read [this] to setup a Rails app using Passenger and Nginx.
+If you are using Nginx web server and Passenger, read [this](https://gist.github.com/maxivak/1c4034f118aa26b7daa9) to setup a server for Rails app.
 
 ## Overview
 - Init on server
