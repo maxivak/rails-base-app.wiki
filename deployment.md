@@ -46,6 +46,14 @@ If you are using Nginx web server and Passenger, read [this](https://gist.github
 Create a repository from which app will be deployed.
 It can be on Github, your server with git, or it can be placed on the same server where the app is located.
 
+Create 'production' branch from 'master':
+```bash
+git checkout -b production
+```
+Create empty 'production-shared' branch:
+```bash
+git checkout --orphan production-shared
+```
 
 Add remote repository to you local git:
 ```bash
