@@ -61,15 +61,22 @@ Some files and folders should not be overwritten by local version of app.
 If OptimaCMS is used than files in 'app/views' folder can be edited by web site administrator on server.
 We should prevent overwriting such files by our local version while we should allow
 
-Specify such files in `config/deploy.rb`:
+Specify such files and folders in `config/deploy.rb`:
 ```ruby
+# Add necessary files and directories which can be changed on server.
+my_shared_dirs = %W{config config/environments/#{fetch(:stage)} public/system public/uploads public/img app/views}
+my_shared_files = %W{config/database.yml config/secrets.yml config/environments/#{fetch(:stage)}.rb }
 
+
+# do not change below
 set :linked_dirs, fetch(:linked_dirs, []).push('bin', 'log', 'tmp/pids', 'tmp/cache', 'tmp/sockets', 'vendor/bundle')
-set :linked_dirs, fetch(:linked_dirs) + %w{public/system public/img public/uploads app/views}
-set :linked_files, fetch(:linked_files, []).push("config/environments/#{fetch(:stage)}.rb", 'config/database.yml', 'config/secrets.yml')
+set :linked_dirs, fetch(:linked_dirs) + my_shared_dirs
+set :linked_files, fetch(:linked_files, []) + my_shared_files
 
-set :config_dirs, %W{config config/environments/#{fetch(:stage)} public/system public/uploads public/img}
-set :config_files, %w{config/database.yml config/secrets.yml}
-set :config_files, fetch(:config_files, []).push("config/environments/#{fetch(:stage)}.rb")
+set :config_dirs, my_shared_dirs
+set :config_files, my_shared_files
 
 ```
+
+
+
