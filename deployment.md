@@ -31,7 +31,7 @@ role :db,  %w{123.45.67.99}
 
 ```
 
-edit `condig/deploy/production.rb`:
+edit `config/deploy/production.rb`:
 ```ruby
 set :application, "mysite" # app in '/var/www/apps/mysite'
 set :rails_env, 'production'
@@ -49,3 +49,27 @@ set :ssh_options, {
 ```
 
 Find more features for deployment [here](https://github.com/maxivak/deploy-rails-capistrano3).
+
+## Shared folder
+
+### config files
+Some files and folders should be shared. Like 'config/database.yml' or 'log/'.
+
+
+###
+Some files and folders should not be overwritten by local version of app.
+If OptimaCMS is used than files in 'app/views' folder can be edited by web site administrator on server.
+We should prevent overwriting such files by our local version while we should allow
+
+Specify such files in `config/deploy.rb`:
+```ruby
+
+set :linked_dirs, fetch(:linked_dirs, []).push('bin', 'log', 'tmp/pids', 'tmp/cache', 'tmp/sockets', 'vendor/bundle')
+set :linked_dirs, fetch(:linked_dirs) + %w{public/system public/img public/uploads app/views}
+set :linked_files, fetch(:linked_files, []).push("config/environments/#{fetch(:stage)}.rb", 'config/database.yml', 'config/secrets.yml')
+
+set :config_dirs, %W{config config/environments/#{fetch(:stage)} public/system public/uploads public/img}
+set :config_files, %w{config/database.yml config/secrets.yml}
+set :config_files, fetch(:config_files, []).push("config/environments/#{fetch(:stage)}.rb")
+
+```
