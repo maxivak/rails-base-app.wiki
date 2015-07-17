@@ -7,7 +7,7 @@
 If you are using Nginx web server and Passenger, read [this](https://gist.github.com/maxivak/1c4034f118aa26b7daa9) to setup a server for Rails app.
 
 ## Overview
-- Capistrano
+- Setup capistrano v3
 - Setup shared folder
 - Deploy
 
@@ -31,5 +31,21 @@ role :db,  %w{123.45.67.99}
 
 ```
 
+edit `condig/deploy/production.rb`:
+```ruby
+set :application, "mysite" # app in '/var/www/apps/mysite'
+set :rails_env, 'production'
+set :branch, 'production'
+
+server '11.22.33.44', user: 'myrvmuser', roles: %w{web}, primary: true
+set :deploy_to, "/var/www/apps/#{fetch(:application)}"
+
+
+set :ssh_options, {
+    forward_agent: true,
+    user: 'myrvmuser'
+}
+
+```
 
 Find more features for deployment [here](https://github.com/maxivak/deploy-rails-capistrano3).
