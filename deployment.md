@@ -1,7 +1,5 @@
 # Deployment
 
-
-
 ## Overview
 - Architecture
 - Repositories
@@ -111,19 +109,18 @@ We should prevent overwriting such files by our local version while deploying. A
 Specify such files and folders in `config/deploy.rb`:
 ```ruby
 # Add necessary files and directories which can be changed on server.
-my_config_dirs = %W{config config/environments/#{fetch(:stage)}}
+my_config_dirs = %W{config}
 my_app_dirs = %W{public/system public/uploads public/img app/views}
 my_config_files = %W{config/database.yml config/secrets.yml config/environments/#{fetch(:stage)}.rb }
 
 
 # do not change below
 set :linked_dirs, fetch(:linked_dirs, []).push('bin', 'log', 'tmp/pids', 'tmp/cache', 'tmp/sockets', 'vendor/bundle')
-set :linked_dirs, fetch(:linked_dirs) + my_config_dirs+my_app_dirs
+set :linked_dirs, fetch(:linked_dirs) + my_app_dirs
 set :linked_files, fetch(:linked_files, []) + my_config_files
 
 set :config_dirs,  my_config_dirs+my_app_dirs
 set :config_files, my_config_files
-
 ```
 
 
