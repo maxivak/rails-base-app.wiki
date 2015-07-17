@@ -46,11 +46,12 @@ If you are using Nginx web server and Passenger, read [this](https://gist.github
 Create a repository from which app will be deployed.
 It can be on Github, your server with git, or it can be placed on the same server where the app is located.
 
-Create 'production' branch from 'master':
+Create branch 'production' from 'master':
 ```bash
 git checkout -b production
 ```
-Create empty 'production-shared' branch:
+
+Create empty branch 'production-shared':
 ```bash
 git checkout --orphan production-shared
 ```
@@ -62,6 +63,8 @@ git remote add origin ssh://myserver.com/repos/reponame.git
 
 
 ## Capistrano
+
+### basic setup
 
 Edit `config/deploy.rb`:
 ```ruby
@@ -97,14 +100,9 @@ set :ssh_options, {
 Find more features for deployment [here](https://github.com/maxivak/deploy-rails-capistrano3).
 
 
-
-## Shared folder
-
-### config files
+### shared files/directories
 Some files and folders should be shared. Like 'config/database.yml' or 'log/'.
 
-
-###
 Some files and folders should not be overwritten by local version of app.
 If OptimaCMS is used than files in 'app/views' folder can be edited by web site administrator on server.
 We should prevent overwriting such files by our local version while we should allow
