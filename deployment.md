@@ -7,13 +7,38 @@
 If you are using Nginx web server and Passenger, read [this](https://gist.github.com/maxivak/1c4034f118aa26b7daa9) to setup a server for Rails app.
 
 ## Overview
+- Architecture
+- Repositories
 - Setup capistrano v3
 - Setup shared folder
+- Deploy init
 - Deploy
 
 
 Our application will be located at '/var/www/apps/mysite'.
 We will use [capistrano v3](https://github.com/capistrano/capistrano) for deploying.
+
+## Architecture
+
+We have
+- local (development) version of app
+- server where the the site will be installed
+- git server where the repository is located. Can be the same server which we are deploying to.
+
+**Server:**
+- app
+
+## Repositories
+
+Create a repository from which app will be deployed.
+It can be on Github, your server with git, or it can be placed on the same server where the app is located.
+
+
+Add remote repository to you local git:
+```bash
+git remote add origin ssh://myserver.com/repos/reponame.git
+```
+
 
 ## Capistrano
 
@@ -50,6 +75,8 @@ set :ssh_options, {
 
 Find more features for deployment [here](https://github.com/maxivak/deploy-rails-capistrano3).
 
+
+
 ## Shared folder
 
 ### config files
@@ -79,4 +106,19 @@ set :config_files, my_shared_files
 ```
 
 
+## Deploy init
+
+
+- Copy config files to server:
+```bash
+cap production deploy:copy_config_files
+```
+
+- Setup shared folder on server
+
+
+```bash
+
+
+## Deploy
 
