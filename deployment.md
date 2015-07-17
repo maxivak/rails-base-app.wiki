@@ -33,6 +33,17 @@ Git server can be the same server we are deploying to or Github can be used.
 - branch `production-shared` - shared data that can be syncing with the server
 
 
+- **Local repository**
+branches: master, production, production-shared
+
+- **Remote repository**
+branches: production, production-shared
+
+- Git on server for syncing shared data (`/var/www/apps/mysite/shared/`):
+branches: production-shared
+
+
+
 
 ## Prerequisites
 - Create virtual host / server on Apache/Nginx before deployment. 
@@ -41,6 +52,7 @@ If you are using Nginx web server and Passenger, read [this](https://gist.github
 
 ## Repositories
 
+### Local repository
 Create a repository from which app will be deployed.
 It can be on Github, your server with git, or it can be placed on the same server where the app is located.
 
