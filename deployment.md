@@ -140,15 +140,33 @@ git checkout -b production-shared
 git remote add origin ssh://myserver.com/repos/reponame.git
 ```
 
+### Push to git
+First, commit your changes:
+```bash
+git checkout master
+git add -all
+git commit -m "my changes"
+```
+
+Merge branch 'production' and push to the remote git server:
+```bash
+git checkout production
+git merge master
+
+git push origin production
+```
+
+return back to master branch:
+```
+git checkout master
+```
+
 ### Copy config files
 ```bash
 cap production deploy:copy_config_files
 ```
 
-- Setup shared folder on server
 
-
-```bash
 
 
 ## Deploy
