@@ -111,7 +111,7 @@ set :ssh_options, {
 Find more features for deployment [here](https://github.com/maxivak/deploy-rails-capistrano3).
 
 
-### Shared files/directories
+### Shared data
 Some files and folders should be shared. 
 These are config files (like 'config/database.yml' or 'log/') or files/folders which should not be overwritten by local version of app.
 
@@ -145,6 +145,12 @@ Initialize repository:
 git init
 git checkout -b production-shared
 ```
+
+Add remote repository:
+```bash
+git remote add origin ssh://myserver.com/repos/reponame.git
+```
+
 
 Copy necessary files.
 
@@ -209,7 +215,7 @@ Edit '/var/www/apps/mysite/shared/.gitignore' - see `.gitignore` for shared fold
 ## Deploy init
 
 ### Push to git
-First, commit your changes:
+First, commit your changes on local machine:
 ```bash
 git checkout master
 git add -all
@@ -229,10 +235,6 @@ return back to master branch:
 git checkout master
 ```
 
-
-
-
-
 ### Copy config files
 ```bash
 cap production deploy:copy_config_files
@@ -241,6 +243,24 @@ cap production deploy:copy_config_files
 This will copy config files to server.
 
 
+### Upload shared data to server
+
+Copy files to shared folder on local machine `site_production_shared`.
+
+Commit and push to the remote repository:
+```ruby
+git checkout production-shared
+
+git add .
+git commit -m "my changes"
+
+git push origin production-shared
+```
+
+Update shared folder on the server:
+```
+cap production mysync:update_server_shared
+```
 
 ## Deploy
 
@@ -269,7 +289,6 @@ run again 'cap production deploy'.
 
 ## Sync shared data
 
+### Upload shared data to server
 
-### Get from server
-
-### Upload to server
+### Get shared data from server
