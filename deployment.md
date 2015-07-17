@@ -1,10 +1,6 @@
 # Deployment
 
 
-## Prerequisites
-- Create virtual host / server on Apache/Nginx before deployment. 
-
-If you are using Nginx web server and Passenger, read [this](https://gist.github.com/maxivak/1c4034f118aa26b7daa9) to setup a server for Rails app.
 
 ## Overview
 - Architecture
@@ -23,10 +19,27 @@ We will use [capistrano v3](https://github.com/capistrano/capistrano) for deploy
 We have
 - local (development) version of app
 - server where the the site will be installed
-- git server where the repository is located. Can be the same server which we are deploying to.
+- git server to store repository
+
+Git server can be the same server we are deploying to or Github can be used.
 
 **Server:**
-- app
+- app is located in folder `/var/www/apps/mysite/`
+- `/var/www/apps/mysite/public/` - entry point for the site for Nginx (with Passenger)
+- `/var/www/apps/mysite/shared/` - shared folder
+- `/var/www/logs/` - Nginx logs for the site
+
+**Repository:**
+- branch `master` - development version
+- branch `production` - deployment will be from this branch
+- branch `production-shared` - shared data that can be syncing with the server
+
+
+
+## Prerequisites
+- Create virtual host / server on Apache/Nginx before deployment. 
+
+If you are using Nginx web server and Passenger, read [this](https://gist.github.com/maxivak/1c4034f118aa26b7daa9) to setup a server for Rails app.
 
 ## Repositories
 
