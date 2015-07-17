@@ -33,13 +33,17 @@ Git server can be the same server we are deploying to or Github can be used.
 - branch `production-shared` - shared data that can be syncing with the server
 
 
+
 - **Local repository**
+
 branches: master, production, production-shared
 
 - **Remote repository**
+
 branches: production, production-shared
 
 - Git on server for syncing shared data (`/var/www/apps/mysite/shared/`):
+
 branches: production-shared
 
 
