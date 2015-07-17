@@ -226,4 +226,14 @@ This will copy config files to server.
 
 ## Deploy
 
+```
+cap production deploy
+```
+
+### Issues
+
 ## Sync shared data
+
+### Get from server
+
+### Upload to server
