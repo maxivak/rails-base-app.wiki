@@ -7,6 +7,7 @@
 - Setup shared folder
 - Deploy init
 - Deploy
+- Sync shared data
 
 
 Our application will be located at '/var/www/apps/mysite'.
@@ -133,6 +134,49 @@ set :config_files, my_config_files
 ```
 
 
+### Setup shared folder on local machine
+
+Create a folder on local machine for storing shared data - 'site_production_shared'.
+Initialize repository:
+```
+git init
+git checkout -b production-shared
+```
+
+Copy necessary files.
+If you have `my_app_dirs = %W{public/system public/uploads public/img app/views}` then copy 'app/views' from the main site.
+
+Edit `.gitignore` for the shared folder appropriately:
+```ruby
+```
+
+
+
+
+### Setup shared folder on server
+
+run capistrano task:
+```bash
+cap production my_server_setup:init_shared_folder
+```
+
+It will:
+- create directory 'var/www/apps/mysite/shared'
+- initialize git repository in the directory
+
+
+The 'shared' folder will store data in 'production-shared' branch.
+
+Modify '.gitignore' in 'shared' folder to exclude files/folders you don't want to be syncing.
+For example, if you have photos uploaded by users stored in '/var/www/apps/mysite/shared/public/photos' and you don't want to store them in the remote repository then include '/public/photos' in '.gitignore'.
+Or if you have images stored 'public/img' and you want to upload them from your local version to the server, then do not include this folder in '.gitignore'.
+
+
+Edit '/var/www/apps/mysite/shared/.gitignore' - see `.gitignore` for shared folder on local machine.
+
+
+
+
 ## Deploy init
 
 ### Push to git
@@ -157,61 +201,6 @@ git checkout master
 ```
 
 
-### Setup shared folder on server
-
-run capistrano task:
-```bash
-cap production my_server_setup:init_shared_folder
-```
-
-It will:
-- create directory 'var/www/apps/mysite/shared'
-- init git repository in the directory
-
-
-The 'shared' folder will store data in 'production-shared' branch.
-
-Modify '.gitignore' in 'shared' folder to exclude files/folders you don't want to be syncing.
-For example, if you have photos uploaded by users stored in '/var/www/apps/mysite/shared/public/photos' and you don't want to store them in the remote repository then include '/public/photos' in '.gitignore'.
-Or if you have images stored 'public/img' and you want to upload them from your local version to the server, then do not include this folder in '.gitignore'.
-
-
-Edit '/var/www/apps/mysite/shared/.gitignore'
-```ruby
-
-# Ignore bundler config.
-/.bundle
-
-# Ignore the default SQLite database.
-/db/*.sqlite3
-
-# Ignore all logfiles and tempfiles.
-/log/*.log
-/tmp
-/bin
-/log
-/vendor
-/vendor/bundle
-/bundle
-.DS_Store
-.idea/
-.vagrant/
-*.swp
-.vagrant/machines/default/virtualbox/id
-
-
-/config/secrets.yml
-/config/deploy.rb
-/config/deploy/
-/config/application.yml
-
-
-/public/assets
-/public/uploads
-/public/photos
-/public/system/maintenance.html
-
-```
 
 
 
@@ -250,6 +239,7 @@ run again 'cap production deploy'.
 
 
 ## Sync shared data
+
 
 ### Get from server
 
