@@ -128,7 +128,19 @@ set :config_files, my_shared_files
 ## Deploy init
 
 
-- Copy config files to server:
+### Setup shared folder on server
+on server:
+```bash
+cd /var/www/apps/mysite
+mkdir shared
+cd shared
+
+git init
+git checkout -b production-shared
+git remote add origin ssh://myserver.com/repos/reponame.git
+```
+
+### Copy config files
 ```bash
 cap production deploy:copy_config_files
 ```
@@ -140,4 +152,3 @@ cap production deploy:copy_config_files
 
 
 ## Deploy
-
