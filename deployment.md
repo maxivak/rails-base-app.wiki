@@ -262,7 +262,7 @@ git push origin production-shared
 
 Update shared folder on the server - run capistrano task from the app folder:
 ```
-cap production mysync:update_server_shared
+cap production mysync:shared:update_server
 ```
 
 ## Deploy
