@@ -28,9 +28,9 @@ Git server can be the same server we are deploying to or Github can be used.
 
 
 **Repositories**
-- Local repository. branches: master, production, production-shared
-- Remote repository. branches: production, production-shared
-- Git repo in `/var/www/apps/mysite/shared/` on server. branches: production-shared
+- Local repository with branches: master, production, production-shared
+- Remote repository with branches: production, production-shared
+- Git on server for shared data in `/var/www/apps/mysite/shared/` with branches: production-shared
 
 
 **Branches in repository:**
@@ -38,11 +38,12 @@ Git server can be the same server we are deploying to or Github can be used.
 - branch `production` - deployment will be from this branch
 - branch `production-shared` - shared data that can be syncing with the server
 
+
 **Server:**
-- app is located in folder `/var/www/apps/mysite/`
-- `/var/www/apps/mysite/public/` - entry point for the site for Nginx (with Passenger)
+- `/var/www/apps/mysite/` - folder with the app
+- `/var/www/apps/mysite/public/` - entry point for the site for Nginx
 - `/var/www/apps/mysite/shared/` - shared folder
-- `/var/www/logs/` - Nginx logs for the site
+- `/var/www/logs/` - site logs
 
 
 
