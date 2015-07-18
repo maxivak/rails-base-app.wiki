@@ -4,7 +4,7 @@
 - Architecture
 - Repositories
 - Setup capistrano v3
-- Setup shared folder
+- Shared data
 - Deploy init
 - Deploy
 - Sync shared data
@@ -116,7 +116,7 @@ set :ssh_options, {
 Find more features for deployment [here](https://github.com/maxivak/deploy-rails-capistrano3).
 
 
-### Shared data
+## Shared data
 Some files and folders should be shared on the server. 
 These are config files (like 'config/database.yml' or 'log/') or files/folders which should not be overwritten by local version of app.
 
