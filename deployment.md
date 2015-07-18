@@ -16,22 +16,15 @@ We will use [capistrano v3](https://github.com/capistrano/capistrano) for deploy
 ## Architecture
 
 We have
-- local (development) version of app
+- local machine with our app
 - server where the the site will be installed
 - git server to store repository
 
 Git server can be the same server we are deploying to or Github can be used.
 
-**Server:**
-- app is located in folder `/var/www/apps/mysite/`
-- `/var/www/apps/mysite/public/` - entry point for the site for Nginx (with Passenger)
-- `/var/www/apps/mysite/shared/` - shared folder
-- `/var/www/logs/` - Nginx logs for the site
-
-**Branches in repository:**
-- branch `master` - development version
-- branch `production` - deployment will be from this branch
-- branch `production-shared` - shared data that can be syncing with the server
+**Local machine:**
+- folder 'site' - stores development/production versions of site in git
+- folder 'site_production_shared' - stores shared data
 
 
 **Repositories**
@@ -39,6 +32,17 @@ Git server can be the same server we are deploying to or Github can be used.
 - Remote repository. branches: production, production-shared
 - Git repo in `/var/www/apps/mysite/shared/` on server. branches: production-shared
 
+
+**Branches in repository:**
+- branch `master` - development version
+- branch `production` - deployment will be from this branch
+- branch `production-shared` - shared data that can be syncing with the server
+
+**Server:**
+- app is located in folder `/var/www/apps/mysite/`
+- `/var/www/apps/mysite/public/` - entry point for the site for Nginx (with Passenger)
+- `/var/www/apps/mysite/shared/` - shared folder
+- `/var/www/logs/` - Nginx logs for the site
 
 
 
