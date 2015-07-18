@@ -1,4 +1,4 @@
-## Config
+## Secrets.yml
 
 create secrets.yml and set:
 - secret_key_base - random string
