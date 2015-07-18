@@ -1,6 +1,11 @@
 ## Config
 
-set secrets, db user and password
+create secrets.yml and set:
+- secret_key_base - random string
+- db connection (db, db_user, db_password)
+- http authentication if you want to close this version by password (admin_pwd)
+
+
 ```ruby
 # config/secrets.yml
 
@@ -15,8 +20,13 @@ development:
 test:
  ..
 beta:
- ..
+  secret_key_base: YourKeyHere
+
   admin_pwd: betapass
+  db: my_cms_tpl
+  db_user: root
+  db_password:
+
 
 production:
   ..
