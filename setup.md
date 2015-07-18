@@ -23,13 +23,18 @@ beta:
   secret_key_base: YourKeyHere
 
   admin_pwd: betapass
-  db: my_cms_tpl
+  db: test_my_cms_tpl
   db_user: root
   db_password:
 
 
 production:
-  ..
+  secret_key_base: YourKeyHere
+
+  db: my_cms_tpl
+  db_user: root
+  db_password:
+
 
 
 ```
