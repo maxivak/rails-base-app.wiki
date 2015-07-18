@@ -246,7 +246,7 @@ This will copy config files to server.
 
 ### Upload shared data to server
 
-Copy files to shared folder on local machine `site_production_shared`.
+Copy files to shared folder `site_production_shared` on local machine.
 
 Commit and push to the remote repository:
 ```ruby
