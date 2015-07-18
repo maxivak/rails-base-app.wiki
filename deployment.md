@@ -195,7 +195,7 @@ Edit `.gitignore` for the shared folder appropriately:
  
 ```
 
-
+Find basic example of this file in `gitignore_shared`.
 
 
 ### Setup shared folder on server
