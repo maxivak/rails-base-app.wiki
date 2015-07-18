@@ -1,3 +1,7 @@
+## Git
+
+edit `.gitignore` to include folders and files you don't want to have in remote repository.
+
 ## Secrets.yml
 
 create secrets.yml and set:
