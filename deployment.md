@@ -140,10 +140,16 @@ set :config_files, my_config_files
 
 
 ### Setup shared folder on local machine
+Shared data is stored in `production-shared` branch.
 
-Create a folder on local machine for storing shared data - 'site_production_shared'.
-Initialize repository:
+In our scenario we have a separate folder `site_production_shared` to store shared data on local machine.
+
+Create folder 'site_production_shared' locally.
+
+Initialize the repository:
 ```
+cd site_production_shared
+
 git init
 git checkout -b production-shared
 ```
@@ -156,7 +162,10 @@ git remote add origin ssh://myserver.com/repos/reponame.git
 
 Copy necessary files.
 
-We have `my_app_dirs = %W{public/system public/uploads public/img app/views}` then copy 'app/views' from the main site.
+We have `my_app_dirs = %W{public/system public/uploads public/img app/views}` in deploy.rb.
+
+Copy 'app/views' from the main site to folder 'site_production_shared'.
+
 
 **.gitignore**
 
@@ -293,5 +302,38 @@ run again 'cap production deploy'.
 ## Sync shared data
 
 ### Upload shared data to server
+We want to upload shared data from local machine to the server.
+
+```
+cd site_production_shared
+
+git checkout production-shared
+
+git push origin production-shared
+
+cd ../site
+
+cd ../site
+call cap production mysync:shared:update_server
+
+```
 
 ### Get shared data from server
+
+Shared data can be updated on the server. For example, OptimaCMS can change files in `app/views`.
+
+We want to get files from the server to our local machine (stored in folder `site_production_shared`).
+
+```
+# from main site folder
+cd site
+cap production mysync:shared:commit_server
+
+
+# in site_production_shared
+cd ../site_production_shared
+
+git checkout production-shared
+git pull origin production-shared
+
+```
