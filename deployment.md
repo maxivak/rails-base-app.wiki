@@ -112,8 +112,10 @@ Find more features for deployment [here](https://github.com/maxivak/deploy-rails
 
 
 ### Shared data
-Some files and folders should be shared. 
+Some files and folders should be shared on the server. 
 These are config files (like 'config/database.yml' or 'log/') or files/folders which should not be overwritten by local version of app.
+
+Such files are place in folder '/var/www/apps/mysite/shared' on the server.
 
 If OptimaCMS is used than files in 'app/views' folder can be edited by web site administrator on server.
 
