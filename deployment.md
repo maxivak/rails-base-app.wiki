@@ -231,7 +231,7 @@ Edit '/var/www/apps/mysite/shared/.gitignore' - see `.gitignore` for shared fold
 
 ## Deploy init
 
-### Push to git
+### Push to remote repository
 First, commit your changes on local machine:
 ```bash
 git checkout master
@@ -247,7 +247,7 @@ git merge master
 git push origin production
 ```
 
-return back to master branch:
+go back to master branch:
 ```
 git checkout master
 ```
