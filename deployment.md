@@ -70,6 +70,7 @@ git checkout --orphan production-shared
 ```
 
 **site_production_shared**
+
 create folder for storing shared data on local machine.
 
 For this folder:
