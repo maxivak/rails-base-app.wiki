@@ -22,8 +22,8 @@ If you are using Nginx web server and Passenger, read [this](https://gist.github
 
 We have
 - local machine with our app
-- server where the the site will be installed
-- git server to store repository
+- server where the site will be installed
+- server where git repository is located
 
 Git server can be the same server we are deploying to or Github can be used.
 
