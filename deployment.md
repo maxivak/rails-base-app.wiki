@@ -71,7 +71,7 @@ git checkout --orphan production-shared
 
 **site_production_shared**
 
-create folder for storing shared data on local machine.
+create folder 'site_production_shared' for storing shared data on local machine .
 
 For this folder:
 
@@ -83,7 +83,6 @@ git checkout -b production-shared
 ```
 
 
-
 ### Remote repository
 Create a repository from which app will be deployed.
 It can be on Github, your server with git, or it can be placed on the same server where the app is located.
@@ -93,6 +92,11 @@ Add remote repository to your local git:
 ```bash
 # locally. from the main app
 
+git remote add origin ssh://myserver.com/repos/reponame.git
+```
+
+For the folder `site_production_shared`
+```bash
 git remote add origin ssh://myserver.com/repos/reponame.git
 ```
 
@@ -168,23 +172,8 @@ Shared data is stored in `production-shared` branch.
 
 In our scenario we have a separate folder `site_production_shared` to store shared data on local machine.
 
-Create folder 'site_production_shared' locally.
 
-Initialize the repository:
-```
-cd site_production_shared
-
-git init
-git checkout -b production-shared
-```
-
-Add remote repository:
-```bash
-git remote add origin ssh://myserver.com/repos/reponame.git
-```
-
-
-Copy necessary files.
+Copy necessary files to local folder `site_prudction_shared`.
 
 We have `my_app_dirs = %W{public/system public/uploads public/img app/views}` in deploy.rb.
 
