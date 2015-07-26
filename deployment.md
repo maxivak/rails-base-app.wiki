@@ -1,5 +1,8 @@
 # Deployment
 
+Our application will be located at '/var/www/apps/mysite'.
+We will use [capistrano v3](https://github.com/capistrano/capistrano) for deploying.
+
 ## Overview
 - Architecture
 - Repositories
@@ -9,9 +12,11 @@
 - Deploy
 - Sync shared data
 
+## Prerequisites
+- Create virtual host / server on Apache/Nginx before deployment. 
 
-Our application will be located at '/var/www/apps/mysite'.
-We will use [capistrano v3](https://github.com/capistrano/capistrano) for deploying.
+If you are using Nginx web server and Passenger, read [this](https://gist.github.com/maxivak/1c4034f118aa26b7daa9) to setup a server for Rails app.
+
 
 ## Architecture
 
@@ -47,14 +52,13 @@ Git server can be the same server we are deploying to or Github can be used.
 
 
 
-## Prerequisites
-- Create virtual host / server on Apache/Nginx before deployment. 
-
-If you are using Nginx web server and Passenger, read [this](https://gist.github.com/maxivak/1c4034f118aa26b7daa9) to setup a server for Rails app.
 
 ## Repositories
 
 ### Local repository
+
+**in the main app folder:**
+
 Create branch 'production' from 'master':
 ```bash
 git checkout -b production
@@ -65,6 +69,18 @@ Create empty branch 'production-shared':
 git checkout --orphan production-shared
 ```
 
+**site_production_shared**
+create folder for storing shared data on local machine.
+
+For this folder:
+
+- init git:
+```
+git init
+
+git checkout -b production-shared
+```
+
 
 
 ### Remote repository
@@ -72,8 +88,10 @@ Create a repository from which app will be deployed.
 It can be on Github, your server with git, or it can be placed on the same server where the app is located.
 
 
-Add remote repository to you local git:
+Add remote repository to your local git:
 ```bash
+# locally. from the main app
+
 git remote add origin ssh://myserver.com/repos/reponame.git
 ```
 
