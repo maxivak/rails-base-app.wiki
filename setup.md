@@ -16,6 +16,7 @@ create secrets.yml and set:
 
 development:
   secret_key_base: YourKeyHere
+  devise_secret_key: another_key_for_devise
 
   db: my_cms_tpl
   db_user: root
@@ -25,6 +26,7 @@ test:
  ..
 beta:
   secret_key_base: YourKeyHere
+  devise_secret_key: another_key_for_devise
 
   admin_pwd: betapass
   db: test_my_cms_tpl
@@ -34,6 +36,7 @@ beta:
 
 production:
   secret_key_base: YourKeyHere
+  devise_secret_key: another_key_for_devise
 
   db: my_cms_tpl
   db_user: root
@@ -41,6 +44,11 @@ production:
 
 
 
+```
+
+* secret keys can be generated using rake:
+```
+rake secret
 ```
 
 ## Deployment
