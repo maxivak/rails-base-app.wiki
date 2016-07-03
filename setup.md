@@ -96,3 +96,7 @@ I18n.default_locale = :en
 
 ## Change admin password
 
+
+## Sessions
+
+* [Session store](setup-sessions)
