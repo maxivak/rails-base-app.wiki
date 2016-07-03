@@ -22,7 +22,7 @@ rails g active_record:session_migration
 
 rake db:migrate
 ```
-which will create table ''.
+which will create table 'sessions'.
 
 
 ## Store session in Redis
