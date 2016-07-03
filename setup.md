@@ -51,11 +51,6 @@ production:
 rake secret
 ```
 
-## Deployment
-
-edit `config/deploy.rb' and files in `config/deploy`.
-
-Read [this](deployment) about deployment.
 
 ## General
 
