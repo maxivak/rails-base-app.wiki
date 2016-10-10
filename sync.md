@@ -2,7 +2,7 @@ Synchronize data stored on the remote server with local data on the development 
 
 Data can be files stored on the server like images, files uploaded by users, etc.
 
-After deployment to the server, data on the server can be changed. We want to get that data.
+After deployment, data on the server can be changed. We want to get that data and do not lose data after next deployment.
 
 Main features:
 * Get 
