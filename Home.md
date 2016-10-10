@@ -1,10 +1,14 @@
 # Rails template application
 
-# Installation
-
+## Install
 * [Installation](installation)
 * [Setup](setup)
+
+## Deploy
 * [Deployment](deployment)
+* [Synchronization](sync)
+
+## Site checklist
 * [Checklist](checklist)
 
 
