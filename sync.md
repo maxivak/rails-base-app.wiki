@@ -1,4 +1,4 @@
-Synchronize data stored on the remote server with local data on the development machine or another data storage.
+Synchronize data stored on the remote server with data storage (Git repo).
 
 Data can be files stored on the server like images, files uploaded by users, etc.
 
