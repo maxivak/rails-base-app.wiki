@@ -6,6 +6,7 @@
 
 ## Deploy
 * [Deployment](deployment)
+* [Capistrano tasks](capistrano-tasks)
 * [Synchronization](sync)
 
 ## Site checklist
