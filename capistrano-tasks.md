@@ -1,3 +1,9 @@
+# Capistrano tasks
+
+* mysync:upload_code - upload code (app/controllers, app/models/, lib/, ..)
+* mysync:upload_views - upload app/views
+
+
 # Upload code
 
 Upload changed code without creating a new release.
