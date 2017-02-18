@@ -96,6 +96,11 @@ I18n.default_locale = :en
 
 ## Change admin password
 
+* change password for user 'admin@example.com'
+```
+pwd=new_password rake install:change_admin_pwd
+
+```
 
 ## Sessions
 
