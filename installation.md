@@ -69,7 +69,7 @@ rake optimacms:install:import_db
 * load dump from custom sql file
 
 ```
-filename=path/to/my/file.sql rake install:import_db
+filename=path/to/my/file.sql rake optimacms:install:import_db
 ```
 
 ! NOTE ! it will delete existing data in the database.
