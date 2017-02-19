@@ -58,6 +58,23 @@ rake secret
 ```
 
 
+## Import database dump
+
+* load MySql database dump from file `__db/init.sql`
+
+```
+rake install:import_db
+```
+
+* load dump from custom sql file
+
+```
+filename=path/to/my/file.sql rake install:import_db
+```
+
+! NOTE ! it will delete existing data in the database.
+
+
 ## Deployment
 
 edit `config/deploy.rb' and files in `config/deploy`.
