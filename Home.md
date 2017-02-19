@@ -15,12 +15,17 @@
 * [Checklist](checklist)
 
 
-## Backups
 
-* [Backups](backups)
-
-***
 
 # Features
 * [Error handling](error-handling)
 * [Rake tasks](rake-tasks)
+
+
+## Maintenance
+
+* [Maintenance](maintenance)
+
+## Backups
+
+* [Backups](backups)
