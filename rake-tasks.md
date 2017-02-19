@@ -8,7 +8,9 @@
 require_relative 'config/application'
 
 # load tasks from folder 'tasks'
-Rake.add_rakelib 'tasks'
+Dir.glob('tasks/*.rake').each { |r| load r}
+Dir.glob('tasks/**/*.rake').each { |r| load r}
+
 
 Rails.application.load_tasks
 
