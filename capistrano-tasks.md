@@ -4,6 +4,10 @@
 * mysync:upload_views - upload app/views
 
 
+## Custom tasks
+
+* place custom tasks in folder `tasks/capistrano`
+
 # Upload code
 
 Upload changed code without creating a new release.
