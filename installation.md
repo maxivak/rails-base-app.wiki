@@ -108,7 +108,3 @@ pwd=new_password rake install:change_admin_pwd
 
 ```
 
-## Sessions
-
-* [Session store](setup-sessions)
-
