@@ -119,12 +119,17 @@ I18n.default_locale = :en
 
 ## Change admin password
 
-* change password for user 'admin@example.com'
-* change password for user 'admin@example.com'
+* change password for existing user or create a new user with a password
 ```
-rake install:set_admin_user['admin@example.com']
+rake optimacms:install:set_admin_user['myadmin@gmail.com','new_pwd']
+```
 
+
+* change password for user 'admin@example.com'
 ```
+rake optimacms:install:set_admin_user['admin@example.com','newpassword']
+```
+
 
 
 
