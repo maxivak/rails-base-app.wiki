@@ -2,7 +2,9 @@
 
 ## Install
 * [Installation](installation)
-* [Setup](setup)
+
+## Settings
+* [Settings](settings)
 
 ## Deploy
 * [Deployment](deployment)
