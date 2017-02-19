@@ -63,7 +63,7 @@ rake secret
 * load MySql database dump from file `__db/init.sql`
 
 ```
-rake install:import_db
+rake optimacms:install:import_db
 ```
 
 * load dump from custom sql file
