@@ -66,7 +66,10 @@ cap production deploy:sync:upload_app_data
 This will 
 * commit current changes on server
 * copy application data from local project to server by overriding files on server
-* commit and push changes to remote repo with app data
+* commit and push changes to remote repo with app data by running rake task on server
+```
+rake sync:server_save
+```
 * restart Rails application
 
 
@@ -82,16 +85,15 @@ Scenario:
 * webmaster(admin) changes data on site
 * Webmaster saves changes to remote repo
 
-from admin area:
+from admin area - go to Maintenance -> Deploy
 
-or run rake task
+or run rake task on server
+```
+rake sync:server_save
+```
 
 
 * Developer can get changes from remote repo to local project
 
 run rake task
-
-
-
-## Sync data with remote git repository
 
