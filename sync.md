@@ -63,6 +63,11 @@ Scenario 1:
 cap production deploy:sync:upload_app_data
 ```
 
+This will 
+* copy application data from local project to server
+* commit and push changes to remote repo with app data
+* restart Rails application
+
 Scenario 2:
 * developer changes app data in local project
 * developer deploy app data to remote repo and apply changes to server (from admin area)
