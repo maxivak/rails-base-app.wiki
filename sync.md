@@ -57,16 +57,18 @@ These dirs will be pointed to corresponding dirs in shared folder on the server.
 
 Scenario 1:
 * developer changes app data in local project
-* developer deploys app data to server
+* developer uploads app data to server
 
 ```
 cap production deploy:sync:upload_app_data
 ```
 
 This will 
-* copy application data from local project to server
+* commit current changes on server
+* copy application data from local project to server by overriding files on server
 * commit and push changes to remote repo with app data
 * restart Rails application
+
 
 Scenario 2:
 * developer changes app data in local project
