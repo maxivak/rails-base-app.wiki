@@ -60,7 +60,7 @@ Scenario 1:
 * developer deploys app data to server
 
 ```
-cap production mysync:upload_app_data
+cap production deploy:sync:upload_app_data
 ```
 
 Scenario 2:
