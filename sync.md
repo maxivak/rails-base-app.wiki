@@ -78,7 +78,7 @@ This will
 * copy application data from local project to server by overriding files on server
 * commit and push changes to remote repo with app data by running rake task on server
 ```
-rake sync:server_save
+RAILS_ENV=production rake sync:appdata:server_save
 ```
 * restart Rails application
 
