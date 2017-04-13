@@ -41,6 +41,16 @@ end
 ```
 
 
+* run capistrano task
+```
+cap production deploy:setup_repo_data
+```
+
+this will
+* create directory `repo-data` on server in the base folder of the application
+
+
+
 
 ## Deploy code from local project to server
 
@@ -48,9 +58,7 @@ end
 cap production deploy
 ```
 
-Dirs specified in SITE_APP_DATA_DIRS and    SITE_USER_DATA_DIRS will not overwritten after deploy.
-
-These dirs will be pointed to corresponding dirs in shared folder on the server.
+Dirs specified in SITE_APP_DATA_DIRS and    SITE_USER_DATA_DIRS will not overwritten after deploy. These dirs are pointed to corresponding dirs in shared folder on the server.
 
 
 ## Deploy application data from local project to server
@@ -64,7 +72,7 @@ cap production deploy:sync:upload_app_data
 ```
 
 This will 
-* commit current changes on server
+* commit current changes on server to the app data repo
 * copy application data from local project to server by overriding files on server
 * commit and push changes to remote repo with app data by running rake task on server
 ```
