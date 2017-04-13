@@ -1,13 +1,13 @@
 Synchronize data stored on the remote server with data storage (Git repo).
 
-Data may include: 
-* files stored on the server like images, files uploaded by users, etc.
-* assets like css files
-* views like haml/erb/html files
+
+*Problems*:
+* After deployment, data on the server can be changed. We want to get that data and to not lose data after next deployment.
+
 
 Application files on a server can be divided as:
 * application core - code (models, libs, configs). Usually maintained by developer and uploaded to server;
-* application data that can be changed by site administrator on the server;
+* application data that can be changed by site administrator on the server (can be assets/css/js files, views haml/erb/html, etc);
 * user data - files uploaded by site users.
 
 
@@ -17,9 +17,6 @@ Application files on a server can be divided as:
 * developer changes app data in local project and upload app data to remote repo and apply changes to server (from admin area)
 * webmaster(admin) changes data on site. Then from Admin area save changes to remote repo. Developer can get changes from remote repo.
 
-
-*Problems*:
-* After deployment, data on the server can be changed. We want to get that data and to not lose data after next deployment.
 
 
 
