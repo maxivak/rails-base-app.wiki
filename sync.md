@@ -52,7 +52,9 @@ this will
 
 
 
-## Deploy code from local project to server
+## Deploy from local project to server
+
+### Deploy code from local project to server
 
 ```
 cap production deploy
@@ -61,7 +63,7 @@ cap production deploy
 Dirs specified in SITE_APP_DATA_DIRS and    SITE_USER_DATA_DIRS will not overwritten after deploy. These dirs are pointed to corresponding dirs in shared folder on the server.
 
 
-## Deploy application data from local project to server
+### Deploy application data from local project to server
 
 Scenario 1:
 * developer changes app data in local project
@@ -86,6 +88,12 @@ Scenario 2:
 * developer deploy app data to remote repo and apply changes to server (from admin area)
 
 
+## Get app data changes from remote repo to server
+
+* run rake task on server or go to Admin area -> Deploy page
+```
+RAILS_ENV=production rake sync:appdata:server_pull
+```
 
 ## Get app data changes from server to local project
 
@@ -97,11 +105,13 @@ from admin area - go to Maintenance -> Deploy
 
 or run rake task on server
 ```
-rake sync:server_save
+RAILS_ENV=production rake sync:appdata:server_save
 ```
 
 
 * Developer can get changes from remote repo to local project
-
 run rake task
+```
+rake sync:appdata:local_pull
+```
 
