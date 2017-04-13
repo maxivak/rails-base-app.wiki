@@ -48,6 +48,11 @@ end
 cap production deploy
 ```
 
+Dirs specified in SITE_APP_DATA_DIRS and    SITE_USER_DATA_DIRS will not overwritten after deploy.
+
+These dirs will be pointed to corresponding dirs in shared folder on the server.
+
+
 ## Deploy application data from local project to server
 
 Scenario:
