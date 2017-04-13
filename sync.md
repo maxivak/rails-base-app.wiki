@@ -55,7 +55,15 @@ These dirs will be pointed to corresponding dirs in shared folder on the server.
 
 ## Deploy application data from local project to server
 
-Scenario:
+Scenario 1:
+* developer changes app data in local project
+* developer deploys app data to server
+
+```
+cap production mysync:upload_app_data
+```
+
+Scenario 2:
 * developer changes app data in local project
 * developer deploy app data to remote repo and apply changes to server (from admin area)
 
