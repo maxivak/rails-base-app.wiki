@@ -51,6 +51,9 @@ this will
 
 
 
+* edit file '.rsync_ignore' - include files to be ignored
+
+
 
 ## Deploy from local project to server
 
