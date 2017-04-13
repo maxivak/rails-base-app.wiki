@@ -113,6 +113,8 @@ RAILS_ENV=production rake sync:appdata:server_save
 
 
 * Developer can get changes from remote repo to local project
+
+
 run rake task
 ```
 rake sync:appdata:local_pull
