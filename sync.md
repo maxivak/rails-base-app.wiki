@@ -115,3 +115,8 @@ run rake task
 rake sync:appdata:local_pull
 ```
 
+This will
+* create temporary folder `tmp/repo-data` in local project
+* git pull from remote repo to `tmp/repo-data`
+* copy all files from repo-data to the project
+
