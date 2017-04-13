@@ -5,20 +5,21 @@ Data may include:
 * assets like css files
 * views like haml/erb/html files
 
-
-After deployment, data on the server can be changed. We want to get that data and do not lose data after next deployment.
-
-
 Application files on a server can be divided as:
 * application core - code (models, libs, configs). Usually maintained by developer and uploaded to server;
 * application data that can be changed by site administrator on the server;
 * user data - files uploaded by site users.
 
 
+
 *Scenarios*:
 * deploy code from local project to server
 * developer changes app data in local project and upload app data to remote repo and apply changes to server (from admin area)
 * webmaster(admin) changes data on site. Then from Admin area save changes to remote repo. Developer can get changes from remote repo.
+
+
+*Problems*:
+* After deployment, data on the server can be changed. We want to get that data and to not lose data after next deployment.
 
 
 
