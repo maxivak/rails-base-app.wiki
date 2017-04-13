@@ -15,16 +15,11 @@ Application files on a server can be divided as:
 * user data - files uploaded by site users.
 
 
-Scenarios
+*Scenarios*:
 * deploy code from local project to server
-* developer changes app data in local project and deploy app data to remote repo and apply changes to server (from admin area)
+* developer changes app data in local project and upload app data to remote repo and apply changes to server (from admin area)
 * webmaster(admin) changes data on site. Then from Admin area save changes to remote repo. Developer can get changes from remote repo.
 
-
-
-
-Main features:
-* Get data from the server and upload it to remote Git repo.
 
 
 
