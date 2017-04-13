@@ -43,7 +43,7 @@ end
 
 * run capistrano task
 ```
-cap production deploy:setup_repo_data
+cap production deploy:sync:setup_app_data
 ```
 
 this will
