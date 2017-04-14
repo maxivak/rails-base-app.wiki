@@ -30,8 +30,8 @@ default: &default
   repo_app_core: "ssh://git@github.com/temp-site-tpl.git"
   repo_app_site_data: "ssh://git@github.com/temp-site-tpl-data.git"
 
-  repo_add_data_dir_name: "repo-data"
-  repo_add_data_dir_base: "tmp"
+  repo_app_data_dir_name: "repo-data"
+  repo_app_data_dir_base: "tmp"
 
   # dirs to sync
   site_app_data_dirs:
@@ -47,12 +47,12 @@ default: &default
 
 development:
   <<: *default
-  repo_add_data_dir_base: "tmp"
+  repo_app_data_dir_base: "tmp"
 
 
 production:
   <<: *default
-  repo_add_data_dir_base: "../.."
+  repo_app_data_dir_base: "../.."
 
 
 ```
