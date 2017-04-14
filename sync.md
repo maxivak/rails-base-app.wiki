@@ -23,7 +23,7 @@ Application files on a server can be divided as:
 
 ## Setup 
 
-* edit file `config/appdata/appdata/yml`
+* edit file `config/appdata/appdata.yml`
 
 ```
 default: &default
@@ -80,32 +80,37 @@ Settings:
 cap production deploy
 ```
 
-Dirs specified in SITE_APP_DATA_DIRS and    SITE_USER_DATA_DIRS will not overwritten after deploy. These dirs are pointed to corresponding dirs in shared folder on the server.
+Dirs specified in SITE_APP_DATA_DIRS and SITE_USER_DATA_DIRS (in appdata.yml) will not overwritten after deploy. These dirs are pointed to corresponding dirs in shared folder on the server.
 
 
 ### Deploy application data from local project to server
 
-Scenario 1:
+Scenario:
 * developer changes app data in local project
-* developer uploads app data to server
+* developer uploads app data from local project to remote repo
+
 
 ```
-cap production deploy:sync:upload_app_data
+RAILS_ENV=development rake appdata:save
 ```
 
-This will 
-* commit current changes on server to the app data repo
+* update app data on server from remote repo
+
+```
+cap production deploy:appdata:upload_app_data
+```
+
+which
+* commit current changes on server to the remote repo
 * copy application data from local project to server by overriding files on server
 * commit and push changes to remote repo with app data by running rake task on server
 ```
 RAILS_ENV=production rake sync:appdata:server_save
 ```
-* restart Rails application
+
+* restart Rails application on server
 
 
-Scenario 2:
-* developer changes app data in local project
-* developer deploy app data to remote repo and apply changes to server (from admin area)
 
 
 ## Get app data changes from remote repo to server
