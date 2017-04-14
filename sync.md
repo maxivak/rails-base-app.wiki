@@ -26,21 +26,34 @@ Application files on a server can be divided as:
 * edit file `config/appdata/appdata/yml`
 
 ```
-repo_app_core: "ssh://git@github.com/site-tpl.git"
-repo_app_site_data: "ssh://git@github.com/site-tpl-data.git"
+default: &default
+  repo_app_core: "ssh://git@github.com/temp-site-tpl.git"
+  repo_app_site_data: "ssh://git@github.com/temp-site-tpl-data.git"
 
-repo_add_data_dir: "../../repo-data"
+  repo_add_data_dir_name: "repo-data"
+  repo_add_data_dir_base: "tmp"
 
-# dirs to sync
-site_app_data_dirs:
-  - app/assets
-  - app/views
+  # dirs to sync
+  site_app_data_dirs:
+    - app/assets
+    - app/views
 
-# dirs not to sync
-site_user_data_dirs:
-  - public/system
-  - public/uploads
-  - public/img
+  # dirs not to sync
+  site_user_data_dirs:
+    - public/system
+    - public/uploads
+    - public/img
+
+
+development:
+  <<: *default
+  repo_add_data_dir_base: "tmp"
+
+
+production:
+  <<: *default
+  repo_add_data_dir_base: "../.."
+
 
 ```
 
