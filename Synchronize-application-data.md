@@ -132,6 +132,11 @@ which
 RAILS_ENV=production rake sync:appdata:server_save
 ```
 
+* or update app data from Admin Area -> Deploy page -> Get changes which runs rake task
+```
+RAILS_ENV=production rake appdata:update
+```
+
 * restart Rails application on server
 
 
