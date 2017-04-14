@@ -7,7 +7,7 @@ Synchronize data stored on the remote server with data storage (Git repo).
 
 Application files on a server can be divided as:
 * application core - code (models, libs, configs). Usually maintained by developer and uploaded to server;
-* application data that can be changed by site administrator on the server (can be assets/css/js files, views haml/erb/html, etc);
+* application data that can be changed on the server (like assets, views, etc);
 * user data - files uploaded by site users.
 
 
@@ -23,35 +23,39 @@ Application files on a server can be divided as:
 
 ## Setup 
 
+* edit file `config/appdata/appdata/yml`
+
 ```
-module Deploy
-  class AppSettings
+repo_app_core: "ssh://git@github.com/site-tpl.git"
+repo_app_site_data: "ssh://git@github.com/site-tpl-data.git"
 
-    REPO_APP_CORE = "ssh://git@github.com/gex/temp-site-tpl.git"
-    REPO_APP_SITE_DATA = "ssh://git@github.com/temp-site-tpl-data.git"
+repo_add_data_dir: "../../repo-data"
 
-    # dirs to sync
-    SITE_APP_DATA_DIRS = %W{app/assets app/views}
+# dirs to sync
+site_app_data_dirs:
+  - app/assets
+  - app/views
 
-    # dirs not to sync
-    SITE_USER_DATA_DIRS = %W(public/system public/uploads public/img)
+# dirs not to sync
+site_user_data_dirs:
+  - public/system
+  - public/uploads
+  - public/img
 
-  end
-end
 ```
 
 
-* run capistrano task
+* run capistrano task to initialize server
 ```
-cap production deploy:sync:setup_app_data
+cap production deploy:appdata:setup
 ```
 
 this will
 * create directory `repo-data` on server in the base folder of the application
 
 
-
-* edit file '.rsync_ignore' - include files to be ignored
+Settings:
+* file '.rsync_ignore' - include files to be ignored
 
 
 
