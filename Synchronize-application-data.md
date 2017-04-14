@@ -71,6 +71,31 @@ Settings:
 * file '.rsync_ignore' - include files to be ignored
 
 
+* Capfile
+
+add this line at top
+
+```
+﻿# appdata settings
+require_relative 'config/appdata/appdata_settings'
+
+```
+
+* Rakefile
+
+add this line at top
+
+```
+﻿# Add your own tasks in files placed in lib/tasks ending in .rake,
+# for example lib/tasks/capistrano.rake, and they will automatically be available to Rake.
+
+require_relative 'config/application'
+
+# appdata settings
+require_relative 'config/appdata/appdata_settings'
+
+```
+
 
 ## Deploy from local project to server
 
