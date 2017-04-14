@@ -89,7 +89,6 @@ Scenario:
 * developer changes app data in local project
 * developer uploads app data from local project to remote repo
 
-
 ```
 RAILS_ENV=development rake appdata:save
 ```
@@ -97,7 +96,7 @@ RAILS_ENV=development rake appdata:save
 * update app data on server from remote repo
 
 ```
-cap production deploy:appdata:upload_app_data
+cap production deploy:appdata:server_update
 ```
 
 which
@@ -115,23 +114,35 @@ RAILS_ENV=production rake sync:appdata:server_save
 
 ## Get app data changes from remote repo to server
 
-* run rake task on server or go to Admin area -> Deploy page
+* go to Admin area -> Deploy
+
+* OR run rake task on server
 ```
-RAILS_ENV=production rake sync:appdata:server_pull
+RAILS_ENV=production rake appdata:update
 ```
+
+* OR run capistrano task from local project
+```
+cap production deploy:appdata:server_update
+```
+which run `rake appdata:update` on the server
+
+
 
 ## Get app data changes from server to local project
 
 Scenario:
-* webmaster(admin) changes data on site
-* Webmaster saves changes to remote repo
+* webmaster(admin) changes data on site on server
+* Webmaster saves changes from server to remote repo
 
 from admin area - go to Maintenance -> Deploy
 
 or run rake task on server
 ```
-RAILS_ENV=production rake sync:appdata:server_save
+RAILS_ENV=production rake appdata:save
 ```
+
+this will copy changes from the server to the git storage on server (repo-data), and then push to the remote repo.
 
 
 * Developer can get changes from remote repo to local project
@@ -139,7 +150,7 @@ RAILS_ENV=production rake sync:appdata:server_save
 
 run rake task
 ```
-rake sync:appdata:local_pull
+rake appdata:update
 ```
 
 This will
