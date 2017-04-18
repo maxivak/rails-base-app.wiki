@@ -129,7 +129,7 @@ which
 * copy application data from local project to server by overriding files on server
 * commit and push changes to remote repo with app data by running rake task on server
 ```
-RAILS_ENV=production rake sync:appdata:server_save
+RAILS_ENV=production rake appdata:save
 ```
 
 * or update app data from Admin Area -> Deploy page -> Get changes which runs rake task
