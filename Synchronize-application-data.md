@@ -144,7 +144,7 @@ RAILS_ENV=production rake appdata:update
 
 ## Get app data changes from remote repo to server
 
-* go to Admin area -> Deploy
+* go to Admin area -> Deploy and click "Get changes"
 
 * OR run rake task on server
 ```
