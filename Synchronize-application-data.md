@@ -172,6 +172,14 @@ or run rake task on server
 RAILS_ENV=production rake appdata:save
 ```
 
+or run capistrano task on the local project
+```
+cap production deploy:appdata:server_save
+```
+
+
+
+
 this will copy changes from the server to the git storage on server (repo-data), and then push to the remote repo.
 
 
