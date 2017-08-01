@@ -23,6 +23,10 @@ Application files on a server can be divided as:
 
 ## Setup 
 
+* create two repositories 
+    * for application core data - github.com/temp-site-tpl.git
+    * for application user data - github.com/temp-site-tpl-data.git"
+
 * edit file `config/appdata/appdata.yml`
 
 ```
