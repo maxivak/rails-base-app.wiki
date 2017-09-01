@@ -14,9 +14,14 @@
 * edit secrets.yml
 ```
 development:
-  slack_notify_webhook_url: "https://hooks.slack.com/zzzz" # your webhook url
-  slack_notify_channel: "#notify"
-  slack_username: "maxivak"
+
+  slack:
+    errors:
+      webhook_url: "https://hooks.slack.com/zzzz" # your webhook url
+      channel: "#your_channel"
+      username: "your_user"
+
+
 ```
 
 
