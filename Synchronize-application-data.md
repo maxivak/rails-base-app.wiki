@@ -1,3 +1,5 @@
+# Application data
+
 Application data can be divided as:
 * code - files with code (models, libs). Stored in git repo. Maintained by developer and uploaded to server. Cannot be changed on the server directly. 
 * config - config files with settings.
@@ -7,6 +9,12 @@ Application data can be divided as:
 * user data - files uploaded by site users.
 * database - data in mysql.
 
+
+# Deploy code
+
+* [Deployment](deployment)
+
+# Sync Content
 
 Synchronize data stored on the remote server with data storage (Git repo).
 
