@@ -2,8 +2,8 @@
 
 Application data can be divided as:
 * code - files with code (models, libs). Stored in git repo. Maintained by developer and uploaded to server. Cannot be changed on the server directly. 
-* config - config files with settings.
-* content - text files for page content. Views. Can be changed on the server.
+* config - files with settings.
+* content - text files for pages/templates content, views. Can be changed on the server.
 * assets - CSS, JS files. Can be changed on the server.
 * images - as part of site design. Can be changed on the server.
 * user data - files uploaded by site users.
