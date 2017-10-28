@@ -8,15 +8,11 @@
 
 * place custom tasks in folder `tasks/capistrano`
 
-# Upload code
-
-Upload changed code without creating a new release.
+# Restart application on server
 
 ```
-cap production mysync:update_code
+cap production deploy:restart
 ```
-
-It will upload files from app/, lib/ and other folders to the current release directory on the server.
 
 # Upload config files
 
