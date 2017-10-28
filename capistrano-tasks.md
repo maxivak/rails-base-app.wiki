@@ -17,3 +17,9 @@ cap production mysync:update_code
 ```
 
 It will upload files from app/, lib/ and other folders to the current release directory on the server.
+
+# Upload config files
+
+```
+cap production deploy:copy_config_files
+```
