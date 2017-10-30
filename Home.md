@@ -7,7 +7,7 @@
 * [Settings](settings)
 
 ## Deploy
-* [Synchronize site data](Synchronize-application-data)
+* [Deploy](Synchronize-application-data)
 * [Capistrano tasks](capistrano-tasks)
 
 ## Site checklist
