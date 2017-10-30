@@ -31,6 +31,15 @@ Application data can be divided as:
 
 ## Deploy code
 
+* deploy config files to server
+```
+cap production deploy:copy_config_files
+```
+
+* deploy code
+```
+cap production deploy
+```
 
 # Sync Content
 
