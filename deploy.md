@@ -1,4 +1,17 @@
-# Application data
+
+# Overview
+- Architecture
+- Repositories
+- Setup capistrano v3
+- Shared data
+- Deploy init
+- Deploy
+- Sync application data
+
+
+# Architecture
+
+## Application data
 
 Application data can be divided as:
 * code - files with code (models, libs). Stored in git repo. Maintained by developer and uploaded to server. Cannot be changed on the server directly. 
@@ -11,9 +24,13 @@ Application data can be divided as:
 * database - data in mysql.
 
 
-# Deploy code
+## Repositories
 
-* [Deployment](deployment)
+
+# Deploy
+
+## Deploy code
+
 
 # Sync Content
 
