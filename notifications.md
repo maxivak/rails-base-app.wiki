@@ -15,7 +15,7 @@ production:
 ```
 
 
-* send notification about your event occurred:
+* send notification about your event:
 ```
 Notify::NotifyGeneralService.notify_event("event text")
 ```
