@@ -18,6 +18,7 @@
 
 # Features
 * [Error handling](error-handling)
+* [Notifications](notifications)
 * [Rake tasks](rake-tasks)
 
 
