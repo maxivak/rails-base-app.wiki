@@ -18,9 +18,8 @@ development:
   slack:
     errors:
       webhook_url: "https://hooks.slack.com/zzzz" # your webhook url
-      channel: "#your_channel"
-      username: "your_user"
-
+      channel: "#channelname"
+      username: "myusername"
 
 ```
 
