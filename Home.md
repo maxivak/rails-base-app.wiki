@@ -1,4 +1,4 @@
-# Rails template application
+# Rails base application with OptimaCMS
 
 ## Install
 * [Installation](installation)
