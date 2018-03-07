@@ -20,7 +20,7 @@ product/:id/description-:lang - product description page
 
 Template:
 * There are two ways of translating content:
-    * translate the whole template so it will be a separate template for each language;
+    * translate the whole template so it will be a separate template file for each language;
     * have one template for every language and translate content on a page using blocks and/or resources.
 
 
@@ -45,6 +45,12 @@ site_page_path('about')
 
 depending on the current language it will make URL like '/en/about' or '/ru/about'
 
+## Current language
+
+* access current language from view
+```
+=@lang
+```
 
 ## Resources
 * see [resources](resources)
