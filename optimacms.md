@@ -10,9 +10,14 @@
 ### Gems for CMS
 * [Gems for OptimaCMS](plugins-list)
 
+
+
 ## Features
 
-* [How it works. For developers](how-dev)
 * [Links](cms-links)
 * [Multilingual support](multilingual)
 * [Create modules for OptimaCMS](modules-create)
+
+## For Developers
+
+* [How it works. For developers](how-dev)
