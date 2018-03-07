@@ -53,7 +53,7 @@ it will return URL like '/en/about' or '/ru/about' depending on the current lang
 
 * access current language from view
 ```
-=@lang
+=params[:lang]
 ```
 
 ## Resources
