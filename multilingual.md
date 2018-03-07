@@ -34,6 +34,11 @@ Resources:
 * use translated resources
 
 
+# Manage languages
+
+* go to Admin -> Content -> Languages
+* Languages are stored in table 'cms_languages'
+
 
 ## Links
 
