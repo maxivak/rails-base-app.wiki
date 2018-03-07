@@ -53,3 +53,19 @@ it will return URL like '/en/about' or '/ru/about' depending on the current lang
 
 ## Resources
 * see [resources](resources)
+
+
+# Examples
+
+## Translate pages with URLs like 'http://site.com/:lang/path'
+
+We want to have pages with URLs:
+* `/en` - home page in English
+* `/ru` - home page in Russian
+* `/en/about` - about page in English
+* `/ru/about` - about page in Russian
+* etc
+
+To achieve this we will create pages in Admin area:
+* Home page with URL: `:lang`
+* About page with URL: `:lang/about`
