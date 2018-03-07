@@ -40,10 +40,9 @@ Resources:
 * make link 
 
 ```
-site_page_path('about')
+=link_to 'About', site_page_path('about')
 ```
-
-depending on the current language it will make URL like '/en/about' or '/ru/about'
+it will return URL like '/en/about' or '/ru/about' depending on the current language.
 
 ## Current language
 
