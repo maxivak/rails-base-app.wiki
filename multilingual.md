@@ -74,3 +74,14 @@ We want to have pages with URLs:
 To achieve this we will create pages in Admin area:
 * Home page with URL: `:lang`
 * About page with URL: `:lang/about`
+
+
+Routes:
+* edit `routes.rb`
+* redirect to the default language from root `/`:
+```
+get '/', to: redirect('/en/')
+```
+
+* redirect to the default language depending on user IP - see 
+
