@@ -36,6 +36,8 @@
 # Features
 * [Error handling](error-handling)
 * [Notifications](notifications)
+* [Multilingual support](multilingual)
+* [Links](cms-links)
 * [Rake tasks](rake-tasks)
 
 ## Admin area
