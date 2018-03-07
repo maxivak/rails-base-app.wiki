@@ -12,12 +12,9 @@
 
 
 
-## Features
 
-* [Links](cms-links)
-* [Multilingual support](multilingual)
-* [Create modules for OptimaCMS](modules-create)
 
 ## For Developers
 
 * [How it works. For developers](how-dev)
+* [Create modules for OptimaCMS](modules-create)
