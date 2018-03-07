@@ -6,6 +6,7 @@
 ## Customization
 * [Main menu](custom-main-menu)
 * [Controllers](controllers)
+* [Routes](routes)
 
 ### Gems for CMS
 * [Gems for OptimaCMS](plugins-list)
