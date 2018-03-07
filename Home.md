@@ -38,3 +38,5 @@
 * [Notifications](notifications)
 * [Rake tasks](rake-tasks)
 
+## Admin area
+* [Customize Admin area main menu](admin-area-main-menu)
