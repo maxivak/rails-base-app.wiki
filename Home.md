@@ -22,6 +22,15 @@
 * [Checklist](checklist)
 
 
+# Maintenance
+
+* [Maintenance](maintenance)
+
+## Backups
+
+* [Backups](backups)
+
+
 
 
 # Features
@@ -29,11 +38,3 @@
 * [Notifications](notifications)
 * [Rake tasks](rake-tasks)
 
-
-## Maintenance
-
-* [Maintenance](maintenance)
-
-## Backups
-
-* [Backups](backups)
