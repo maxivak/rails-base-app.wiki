@@ -1,7 +1,9 @@
-# Prerequisites
+# Requirements
 
+* yarn
+* mysql
 * Redis
-* Elasticsearch
+* Elasticsearch (optional)
 
 
 ## Git
