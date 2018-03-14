@@ -22,7 +22,22 @@ Application data can be divided as:
 * database - data in mysql.
 
 
-## Repositories
+
+## Sync app data
+
+Synchronize data stored on the remote server with data storage (Git repo).
+
+
+*Problems*:
+* After deployment, data on the server can be changed. We want to get that data and to not lose data after next deployment.
+
+
+
+*Scenarios*:
+* deploy code from local project to server
+* developer changes app data in local project and upload app data to remote repo and apply changes to server (from admin area)
+* webmaster(admin) changes data on site. Then from Admin area save changes to remote repo. Developer can get changes from remote repo.
+
 
 
 # Deploy
@@ -39,33 +54,18 @@ cap production deploy:copy_config_files
 cap production deploy
 ```
 
-# Sync Content
+# Setup 
 
-Synchronize data stored on the remote server with data storage (Git repo).
-
-
-*Problems*:
-* After deployment, data on the server can be changed. We want to get that data and to not lose data after next deployment.
-
-
-
-
-
-*Scenarios*:
-* deploy code from local project to server
-* developer changes app data in local project and upload app data to remote repo and apply changes to server (from admin area)
-* webmaster(admin) changes data on site. Then from Admin area save changes to remote repo. Developer can get changes from remote repo.
-
-
-
-
-
-## Setup 
+## Repositories
 
 * create two repositories 
     * for application core data - github.com/temp-site-tpl.git
     * for application user data - github.com/temp-site-tpl-data.git"
 
+
+## Config
+
+* appdata.yml
 * edit file `config/appdata/appdata.yml`
 
 ```
@@ -100,6 +100,7 @@ production:
 
 ```
 
+## init
 
 * run capistrano task to initialize server
 ```
@@ -110,6 +111,8 @@ which will
   * create necessary directories on server for each content storages defined in appdata.yml
 
 
+
+# Deploy
 
 ## Deploy from local project to server
 
