@@ -1,10 +1,8 @@
 
 # Overview
 - Architecture
-- Repositories
-- Setup capistrano v3
-- Shared data
-- Deploy init
+- Setup
+- Init
 - Deploy
 - Sync application data
 
