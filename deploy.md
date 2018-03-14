@@ -108,43 +108,14 @@ production:
 cap production deploy:appdata:setup
 ```
 
-this will
-* create directory `repo-data` on server in the base folder of the application
+which will
+  * create necessary directories on server for each content storages defined in appdata.yml
 
-
-Settings:
-* file '.rsync_ignore' - include files to be ignored
-
-
-* Capfile
-
-add this line at top
-
-```
-﻿# appdata settings
-require_relative 'config/appdata/appdata_settings'
-
-```
-
-* Rakefile
-
-add this line at top
-
-```
-﻿# Add your own tasks in files placed in lib/tasks ending in .rake,
-# for example lib/tasks/capistrano.rake, and they will automatically be available to Rake.
-
-require_relative 'config/application'
-
-# appdata settings
-require_relative 'config/appdata/appdata_settings'
-
-```
 
 
 ## Deploy from local project to server
 
-### Deploy code from local project to server
+### Upload code from local project to server
 
 ```
 cap production deploy
