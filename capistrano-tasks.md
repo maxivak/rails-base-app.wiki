@@ -1,5 +1,14 @@
 # Capistrano tasks
 
+## Deploy
+
+* Upload config files
+```
+cap production deploy:copy_config_files
+```
+
+## Sync application data
+[deprecated]
 * mysync:upload_code - upload code (app/controllers, app/models/, lib/, ..)
 * mysync:upload_views - upload app/views
 
@@ -12,12 +21,6 @@
 
 ```
 cap production deploy:restart
-```
-
-# Upload config files
-
-```
-cap production deploy:copy_config_files
 ```
 
 
