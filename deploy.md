@@ -23,10 +23,9 @@ Application data can be divided as:
 
 
 
-## Sync app data
+**Sync app data**
 
 Synchronize data stored on the remote server with data storage (Git repo).
-
 
 *Problems*:
 * After deployment, data on the server can be changed. We want to get that data and to not lose data after next deployment.
@@ -39,20 +38,6 @@ Synchronize data stored on the remote server with data storage (Git repo).
 * webmaster(admin) changes data on site. Then from Admin area save changes to remote repo. Developer can get changes from remote repo.
 
 
-
-# Deploy
-
-## Deploy code
-
-* deploy config files to server
-```
-cap production deploy:copy_config_files
-```
-
-* deploy code
-```
-cap production deploy
-```
 
 # Setup 
 
@@ -100,6 +85,9 @@ production:
 
 ```
 
+see Examples for more examples.
+
+
 ## init
 
 * run capistrano task to initialize server
@@ -113,6 +101,20 @@ which will
 
 
 # Deploy
+
+
+## Deploy code
+
+* deploy config files to server
+```
+cap production deploy:copy_config_files
+```
+
+* deploy code
+```
+cap production deploy
+```
+
 
 ## Deploy from local project to server
 
@@ -212,4 +214,18 @@ This will
 * create temporary folder `tmp/repo-data` in local project
 * git pull from remote repo to `tmp/repo-data`
 * copy all files from repo-data to the project
+
+
+
+# Examples
+
+## Storage for `app/views`
+
+config/appdata/appdata.yml:
+
+
+## Storage for uploads
+Sync data stored in public/uploads folder.
+
+config/appdata/appdata.yml:
 
