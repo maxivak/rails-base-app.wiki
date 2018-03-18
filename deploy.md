@@ -1,8 +1,7 @@
 
 # Overview
 - Architecture
-- Setup
-- Deploy
+- Deploy code
 - Sync application data
 
 
@@ -21,15 +20,48 @@ Application data can be divided as:
 * user data - files uploaded by site users.
 
 
-Storages for application data:
-* local - directory on the disk
-* Git repository
-* File storage accessible by SSH
-
-
-
 
 Read more about [application data](appdata)
+
+
+
+## Deploy code
+
+
+### Config
+
+* Code is stored in git repo
+
+* edit `config/deploy.rb`
+
+* specify directory which will be shared and not to be overwritten after deploy
+```
+# APP SETTINGS
+
+SHARED_DIRS = %W{public/system app/views public/uploads public/img }
+
+
+```
+
+These dirs are pointed to corresponding dirs in shared folder on the server.
+
+
+
+### Deploy
+
+* copy config files to server
+```
+cap production deploy:copy_config_files
+```
+
+* deploy code
+```
+cap production deploy
+```
+
+! NOTE !
+Dirs specified in `SHARED_DIRS` (in deploy.rb) will not be deployed.
+
 
 
 
@@ -52,44 +84,22 @@ Synchronize data stored on the remote server with data storage.
 
 
 
-# Setup
-
-## Setup storages
-
-* create Git repositories
-    * for application core data (code) - github.com/myuser/site.git
-    * for application user data - github.com/myuser/site-data.git"
-* create storages acessible by SSH
-    * usually used to store images, binary files.
 
 
 
-## Deploy config
 
-* edit `config/deploy.rb`
+### Setup storages for content
 
-* specify directory which will be shared and not to be overwritten after deploy
-```
-# APP SETTINGS
-
-SHARED_DIRS = %W{public/system app/views public/uploads public/img }
-
-
-```
-
-These dirs are pointed to corresponding dirs in shared folder on the server.
+We will have 3 storages for site content
+* for views - git repo "ssh://git@github.com/myuser/site-data.git"
+* for images - ssh storage "myuser@mystorage.com:/data/mysite/repo-images"
+* for uploads (public/uploads) - ssh storage "myuser@mystorage.com:/data/mysite/repo-uploads"
 
 
 
-## Appdata Config
+### Appdata Config
 
-* Settings for content repositories
-
-* we will have 3 storages for site content
-   * for code - git repo "ssh://git@github.com/myuser/site.git"
-   * for views - git repo "ssh://git@github.com/myuser/site-data.git"
-   * for images - ssh storage "myuser@mystorage.com:/data/mysite/repo-images"
-   * for uploads (public/uploads) - ssh storage "myuser@mystorage.com:/data/mysite/repo-uploads"
+* Settings for storages for app data
 
 * edit file `config/appdata/appdata.yml`
 ```
@@ -233,23 +243,6 @@ which will
 
 
 
-# Deploy code
-
-* deploy config files to server
-```
-cap production deploy:copy_config_files
-```
-
-* deploy code
-```
-cap production deploy
-```
-
-! NOTE !
-Dirs specified in `SHARED_DIRS` (in deploy.rb) will not be deployed.
-
-
-# Sync app data
 
 
 ## Upload content changes from local project to server
