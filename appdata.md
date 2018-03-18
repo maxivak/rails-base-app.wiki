@@ -13,12 +13,21 @@ Application data can be divided as:
 * user data - files uploaded by site users.
 
 
-## Content
+# Content
 
-### Storages
+## Storages
+
 Storages for application data:
 * local - directory on the disk
 * Git repository
 * File storage accessible by SSH
+
+
+
+
+## SSH Storages
+
+Storages accessible by SSH.
+Usually used to store images, binary files.
 
 
