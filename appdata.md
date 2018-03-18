@@ -17,10 +17,11 @@ Application data can be divided as:
 
 ## Storages
 
-Storages for application data:
+Storages:
 * local - directory on the disk
 * Git repository
 * File storage accessible by SSH
+
 
 
 
