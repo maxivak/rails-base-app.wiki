@@ -34,7 +34,7 @@ Read more about [application data](appdata)
 
 * edit `config/deploy.rb`
 
-* specify directory which will be shared and not to be overwritten after deploy
+* specify directories which will be shared and not to be overwritten after deploy
 ```
 # APP SETTINGS
 
