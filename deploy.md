@@ -227,7 +227,8 @@ production:
 
 ```
 
-see Examples for more examples.
+see [Examples](appdata#examples) for more examples.
+
 
 
 ## init
