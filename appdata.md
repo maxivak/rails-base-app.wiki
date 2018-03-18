@@ -103,7 +103,7 @@ Storage:
 Operations:
 
 
-* init storage
+* **init storage**
 ```
 cap production deploy:appdata:setup
 ```
@@ -111,7 +111,7 @@ this will
   * create local directory ('local_repo_dir') and init git repo in it
 
 
-* save changes from local project to remote repo
+* **save changes from local project to remote repo**
 ```
 RAILS_ENV=development rake appdata:save['views']
 ```
@@ -124,14 +124,14 @@ this will
 
 
 
-* get changes from the remote repo to the production server
+* **get changes from the remote repo to the production server**
 
 ```
 name=views cap production deploy:appdata:server_update
 ```
 
 
-* save changes from the production server to the remote repo
+* **save changes from the production server to the remote repo**
 
 ```
 name=views cap production deploy:appdata:server_save
@@ -145,7 +145,7 @@ this will
 
 
 
-* get changes from remote repo to local project
+* **get changes from remote repo to local project**
 ```
 RAILS_ENV=development rake appdata:update['views']
 ```
@@ -218,13 +218,13 @@ Storage:
 Operations:
 
 
-* init
+* **init**
 ```
 cap production deploy:appdata:setup
 ```
 
 
-* save files from local project to the remote storage
+* **save files from local project to the remote storage**
 ```
 RAILS_ENV=development rake appdata:save['uploads']
 ```
@@ -234,7 +234,7 @@ this will
 
 
 
-* get files from the remote storage to the server
+* **get files from the remote storage to the server**
 
 ```
 name=uploads cap production deploy:appdata:server_update
@@ -243,7 +243,7 @@ name=uploads cap production deploy:appdata:server_update
 
 
 
-* save files from the server to the remote storage
+* **save files from the server to the remote storage**
 
 ```
 name=uploads cap production deploy:appdata:server_save
@@ -251,7 +251,7 @@ name=uploads cap production deploy:appdata:server_save
 
 
 
-* get files from the remote storage to local project
+* **get files from the remote storage to local project**
 ```
 RAILS_ENV=development rake appdata:update['uploads']
 ```
