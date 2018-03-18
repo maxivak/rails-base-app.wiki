@@ -79,9 +79,14 @@ filename=path/to/my/file.sql rake optimacms:install:import_db
 
 ## Deployment
 
-edit `config/deploy.rb' and files in `config/deploy`.
+* edit `config/deploy.rb` and files in `config/deploy`.
 
-Read [this](deployment) about deployment.
+* Read [this](deploy) about deployment.
+
+
+## Application data
+
+Sync app data with remote storages - read [deploy](deploy#sync-application-data)
 
 
 ## General
