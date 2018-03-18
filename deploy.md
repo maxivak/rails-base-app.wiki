@@ -27,7 +27,9 @@ Storages for application data:
 * File storage accessible by SSH
 
 
-* Read more about [application data](appdata)
+
+
+Read more about [application data](appdata)
 
 
 
