@@ -77,18 +77,6 @@ filename=path/to/my/file.sql rake optimacms:install:import_db
 ! NOTE ! it will delete existing data in the database.
 
 
-## Deployment
-
-* edit `config/deploy.rb` and files in `config/deploy`.
-
-* Read [this](deploy) about deployment.
-
-
-## Application data
-
-Sync app data with remote storages - read [deploy](deploy#sync-application-data)
-
-
 ## General
 
 set your app name
@@ -101,6 +89,37 @@ set your app name
     config.redis_prefix = 'myapp'
 
 ```
+
+
+## Change admin password
+
+* change password for existing user or create a new user with a password
+```
+rake optimacms:install:set_admin_user['myadmin@gmail.com','new_pwd']
+```
+
+
+* change password for user 'admin@example.com'
+```
+rake optimacms:install:set_admin_user['admin@example.com','newpassword']
+```
+
+
+
+
+## Deployment
+
+* edit `config/deploy.rb` and files in `config/deploy`.
+
+* Read [this](deploy) about deployment.
+
+
+## Application data
+
+Sync app data with remote storages - read [deploy](deploy#sync-application-data)
+
+
+
 
 ## Locale
 
@@ -123,19 +142,6 @@ I18n.default_locale = :en
 
 ```
 
-
-## Change admin password
-
-* change password for existing user or create a new user with a password
-```
-rake optimacms:install:set_admin_user['myadmin@gmail.com','new_pwd']
-```
-
-
-* change password for user 'admin@example.com'
-```
-rake optimacms:install:set_admin_user['admin@example.com','newpassword']
-```
 
 
 
