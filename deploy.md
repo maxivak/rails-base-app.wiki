@@ -54,11 +54,11 @@ Synchronize data stored on the remote server with data storage.
 
 # Setup
 
-## Repositories
+## Setup storages
 
 * create Git repositories
-    * for application core data (code) - github.com/temp-site-tpl.git
-    * for application user data - github.com/temp-site-tpl-data.git"
+    * for application core data (code) - github.com/myuser/site.git
+    * for application user data - github.com/myuser/site-data.git"
 * create storages acessible by SSH
     * usually used to store images, binary files.
 
