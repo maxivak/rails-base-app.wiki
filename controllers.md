@@ -29,3 +29,33 @@ end
 ```
 
 this code  will work for all pages - both text pages and pages with your controller.
+
+
+
+## Your controller
+
+```
+class MyController < SiteBaseController
+
+  include ::Optimacms::Mycontroller
+  ::ActionController::Base.helper Optimacms::Engine.helpers
+
+  def myaction
+...
+  end
+
+..
+
+end
+
+```
+
+* issues
+
+* A copy of Optimacms::Mycontroller has been removed from the module tree but is still active!
+* add these lines to controller
+```
+  include ::Optimacms::Mycontroller
+  ::ActionController::Base.helper Optimacms::Engine.helpers
+
+```
