@@ -34,6 +34,8 @@ this code  will work for all pages - both text pages and pages with your control
 
 ## Your controller
 
+To use OptimaCMS features in controller and views add this:
+
 ```
 class MyController < SiteBaseController
 
