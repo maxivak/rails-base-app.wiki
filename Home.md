@@ -40,5 +40,8 @@
 * [Links](cms-links)
 * [Rake tasks](rake-tasks)
 
+## Controllers
+* [Controllers with OptimaCMS](controllers)
+
 ## Admin area
 * [Customize Admin area main menu](admin-area-main-menu)
