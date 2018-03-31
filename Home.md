@@ -16,7 +16,7 @@
 
 ## Deploy
 * [Deploy](deploy)
-* [Capistrano tasks](capistrano-tasks)
+
 
 ## Site checklist
 * [Checklist](checklist)
@@ -39,6 +39,8 @@
 * [Multilingual support](multilingual)
 * [Links](cms-links)
 * [Rake tasks](rake-tasks)
+* [Capistrano tasks](capistrano-tasks)
+
 
 ## Controllers
 * [Controllers with OptimaCMS](controllers)
