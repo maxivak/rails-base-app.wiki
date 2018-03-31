@@ -13,6 +13,9 @@ Optimacms.backup_metadata = {
   }
 ```
 
+* or create file 'config/optimacms.yml' with settings depending on the environment
+
+
 # Create backup of metadata
 
 * from admin area:
