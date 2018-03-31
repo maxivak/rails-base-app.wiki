@@ -27,6 +27,18 @@ production:
 
 ```
 
+
+* config/initializers/optimacms.rb
+```
+Optimacms.config do |c|
+  c.main_namespace = ''
+  c.admin_namespace = 'admin'
+  c.files_dir_path = 'img'
+
+end
+
+```
+
 # Sessions
 
 * [Session store](setup-sessions)
