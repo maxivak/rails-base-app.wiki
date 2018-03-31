@@ -26,6 +26,9 @@
 
 * [Maintenance](maintenance)
 
+## Metadata
+* [metadata](metadata)
+
 ## Backups
 
 * [Backups](backups)
