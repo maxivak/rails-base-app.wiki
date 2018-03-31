@@ -3,6 +3,16 @@
 * Metadata information consists of meta information about pages and templates, like URLs of pages, filenames for templates. It doesn't include content of templates.
 
 
+# Setup metadata
+
+* storage for metadata backups
+* set Optimacms.backup_metadata in initializer 'config/initializers/optimacms.rb'
+```
+Optimacms.backup_metadata = {
+    dir_base: "/path/to/backups/mysite/metadata"
+  }
+```
+
 # Create backup of metadata
 
 * from admin area:
