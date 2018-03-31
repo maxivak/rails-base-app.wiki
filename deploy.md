@@ -64,6 +64,35 @@ Dirs specified in `SHARED_DIRS` (in deploy.rb) will not be deployed.
 
 
 
+### Tasks
+
+* Restart application on server
+
+```
+cap production deploy:restart
+```
+
+
+* Show maintenance page while deploying
+* site will not be accessible in browser
+```
+cap production deploy:web:disable
+```
+
+* enable site
+```
+cap production deploy:web:enable
+```
+
+* config/deploy.rb
+
+```
+#
+before "deploy", "deploy:web:disable"
+after "deploy", "deploy:web:enable"
+
+```
+
 
 ## Sync app data
 
@@ -346,4 +375,6 @@ RAILS_ENV=development rake appdata:update['views']
 RAILS_ENV=development rake appdata:update['images']
 RAILS_ENV=development rake appdata:update['uploads']
 ```
+
+
 
