@@ -85,3 +85,6 @@ get '/', to: redirect('/en/')
 
 * redirect to the default language depending on user IP - see 
 
+
+
+## Translate pages with URLs like 'http://site.com/:lang/path' and URLs for default language 'http://site.com/path'
