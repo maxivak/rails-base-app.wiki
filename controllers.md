@@ -52,9 +52,36 @@ end
 
 ```
 
-* issues
+## Custom code in controller
+* use special method in your controller `before_page_render`
+* it will be invoked AFTER CMS processed the page and BEFORE rendering page
+```
+class ApplicationController < ActionController::Base
 
-* A copy of Optimacms::Mycontroller has been removed from the module tree but is still active!
+...
+  ### callbacks for CMS
+  def before_page_render
+    set_locale
+
+  end
+
+
+  def set_locale
+    @lang = params[:lang] || 'en'
+    params[:lang] ||= @lang
+
+    # set locale
+    I18n.locale = @lang.to_sym
+
+  end
+
+
+```
+
+# issues
+
+## A copy of Optimacms::Mycontroller has been removed from the module tree but is still active!
+
 * add these lines to controller
 ```
   include ::Optimacms::Mycontroller
