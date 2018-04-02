@@ -6,17 +6,29 @@
 # Setup metadata
 
 * storage for metadata backups
-* set Optimacms.backup_metadata in initializer 'config/initializers/optimacms.rb'
+* 'config/optimacms.yml':
 ```
-Optimacms.backup_metadata = {
-    dir_base: "/path/to/backups/mysite/metadata"
-  }
+default: &default
+  main_namespace: ''
+  admin_namespace: 'admin'
+  files_dir_path: 'img'
+
+development:
+  <<: *default
+  metadata:
+    backup_dir_base: "/data/backups/base_dev/local/metadata"
+
+production:
+  <<: *default
+
+  metadata:
+    backup_dir_base: "/home/app/apps/base_dev/backups/metadata"
+
 ```
 
-* or create file 'config/optimacms.yml' with settings depending on the environment
 
 
-# Create backup of metadata
+# Create Metadata backup
 
 * from admin area:
   * go to System -> Metadata -> click Backup.
@@ -25,5 +37,18 @@ Optimacms.backup_metadata = {
 
 
 
+
+
 # Sync metadata
+
+* Metadata backup can be imported to another project.
+* For example,, you can create backup in local project and apply it to the project on server.
+
+* Import backup:
+  * go to admin area -> System -> Metadata
+  * upload file with backup (usually, file .tar.gz)
+  * refresh the page and see a new file in the list of backups
+  * select new backup and click "View"
+  * Click Import templates, review changes, apply changes
+  * Click Import pages, review changes, apply changes
 
