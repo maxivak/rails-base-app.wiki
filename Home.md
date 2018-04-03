@@ -44,6 +44,7 @@
 * [Rake tasks](rake-tasks)
 * [Capistrano tasks](capistrano-tasks)
 * [Sitemap](sitemap)
+* [Mail](mail)
 
 
 ## Controllers
