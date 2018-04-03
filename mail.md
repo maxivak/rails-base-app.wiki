@@ -23,6 +23,8 @@ production:
 ```
 
 
+* config/initializers/mail.rb - edit file to change more settings
+
 
 ## Mailer
 
