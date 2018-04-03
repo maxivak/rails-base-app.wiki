@@ -43,6 +43,7 @@
 * [Links](cms-links)
 * [Rake tasks](rake-tasks)
 * [Capistrano tasks](capistrano-tasks)
+* [Sitemap](sitemap)
 
 
 ## Controllers
