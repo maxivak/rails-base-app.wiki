@@ -39,6 +39,16 @@ end
 
 ```
 
+# General settings
+
+* config/initializers/preferences.rb
+
+* site name
+```
+Rails.application.config.SITE_NAME = 'myapp'
+```
+
+
 # Sessions
 
 * [Session store](setup-sessions)
