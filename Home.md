@@ -51,4 +51,6 @@
 * [Controllers with OptimaCMS](controllers)
 
 ## Admin area
+* [Resources](admin-area-resources)
 * [Customize Admin area main menu](admin-area-main-menu)
+
