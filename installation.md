@@ -1,9 +1,22 @@
 # Requirements
 
+* npm
 * yarn
+* webpack
 * mysql
 * Redis
 * Elasticsearch (optional)
+
+
+## Download
+
+
+* Clone the git repo
+```
+git clone https://github.com/maxivak/rails-base-app
+```
+
+* or download from github
 
 
 ## Git
@@ -132,7 +145,7 @@ rake optimacms:users:remove['admin']
 
 * create a new admin user
 ```
-rake optimacms:users:create_admin_user['admin','myadmin@mysite.com','mypwd1234']
+rake optimacms:users:create_admin_user['admin','admin@mysite.com','mypwd1234']
 ```
 
 
