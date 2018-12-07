@@ -54,9 +54,9 @@ production:
 
 ```
 
-* secret keys can be generated using rake:
+* secret keys can be generated with:
 ```
-rake secret
+rails secret
 ```
 
 
