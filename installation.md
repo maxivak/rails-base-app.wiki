@@ -18,7 +18,7 @@ create secrets.yml and set:
 - http authentication if you want to close this version by password (admin_pwd)
 
 
-```ruby
+```yaml
 # config/secrets.yml
 
 
@@ -55,7 +55,7 @@ production:
 ```
 
 * secret keys can be generated with:
-```
+```bash
 rails secret
 ```
 
@@ -77,7 +77,7 @@ filename=path/to/my/file.sql rake optimacms:install:import_db
 ! NOTE ! it will delete existing data in the database.
 
 
-## General
+## General settings
 
 set your app name
 
@@ -104,6 +104,45 @@ rake optimacms:install:set_admin_user['myadmin@gmail.com','new_pwd']
 rake optimacms:install:set_admin_user['admin@example.com','newpassword']
 ```
 
+
+## bundle install
+
+run 
+```
+bundle install
+```
+
+
+and
+```bash
+yarn install
+```
+
+
+
+## Precompile assets
+
+```bash
+bundle exec rails webpacker:compile
+```
+
+or 
+```bash
+rails assets:precompile
+```
+
+
+## Run site
+
+Access site in development:
+```
+http://localhost:3000
+```
+
+admin area:
+```
+http://localhost:3000/admin
+```
 
 
 
