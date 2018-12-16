@@ -2,14 +2,16 @@
 
 ## Overview
 
-### OptimaCMS
 
-[OptimaCMS](optimacms)
 
 
 
 ## Install
 * [Installation](installation)
+
+## User guide
+
+
 
 ## Settings
 * [Settings](settings)
@@ -47,10 +49,23 @@
 * [Mail](mail)
 
 
-## Controllers
+## Customization
+* [Main menu](custom-main-menu)
 * [Controllers with OptimaCMS](controllers)
+* [Routes](routes)
+
+
+
 
 ## Admin area
 * [Resources](admin-area-resources)
 * [Customize Admin area main menu](admin-area-main-menu)
 
+## Gems for CMS
+* [Gems for OptimaCMS](plugins-list)
+
+
+## For Developers
+
+* [How it works. For developers](how-dev)
+* [Create modules for OptimaCMS](modules-create)
