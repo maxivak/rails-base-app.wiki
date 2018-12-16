@@ -64,7 +64,7 @@ class ApplicationController < ActionController::Base
   def after_init_pagedata
 
     ...
-    @lang = 'en'
+    @pagedata.url_vars[:lang] = '' # evaluate lang here
   end
 end
 
@@ -76,6 +76,23 @@ Example.
 * set lang from custom var :locale in URL
 
 ```
+
+class ApplicationController < ActionController::Base
+
+  def after_init_pagedata
+    # for url /en-gb/devices/123/
+    @locale = params[:locale] # 'en-gb'
+
+    @lang = nil
+    if @locale=~ /([a-z]+)([_-])([a-z]+)/
+      @lang, @region_code = $1, $3
+    end
+
+    @pagedata.url_vars[:lang] = lang
+  end
+end
+
+
 ```
 
 
