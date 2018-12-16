@@ -37,7 +37,7 @@ this code  will work for all pages - both text pages and pages with your control
 To use OptimaCMS features in controller and views add this:
 
 ```
-class MyController < SiteBaseController
+class MysiteController < SiteBaseController
 
   include ::Optimacms::Mycontroller
   ::ActionController::Base.helper Optimacms::Engine.helpers
@@ -52,7 +52,34 @@ end
 
 ```
 
-## Custom code in controller
+## Callbacks in controller
+
+### after_init_pagedata
+* called after page data has been initialized
+* used to set additional vars to pagedata.url_vars. For example, you can set @lang.
+
+```
+class ApplicationController < ActionController::Base
+
+  def after_init_pagedata
+
+    ...
+    @lang = 'en'
+  end
+end
+
+
+
+```
+
+Example.
+* set lang from custom var :locale in URL
+
+```
+```
+
+
+### before_page_render
 * use special method in your controller `before_page_render`
 * it will be invoked AFTER CMS processed the page and BEFORE rendering page
 ```
@@ -78,9 +105,9 @@ class ApplicationController < ActionController::Base
 
 ```
 
-# issues
+# Known issues
 
-## A copy of Optimacms::Mycontroller has been removed from the module tree but is still active!
+## Error. A copy of Optimacms::Mycontroller has been removed from the module tree but is still active!
 
 * add these lines to controller
 ```
