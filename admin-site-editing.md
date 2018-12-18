@@ -18,10 +18,25 @@ When admin is logged in in admin area, you can open site and it ass some options
 links:
   -
     title: "Description"
-    path: "/news/#{row.id}/edit"
+    path: "/news/#{item.id}/edit"
 
   -
-    title: "Description"
-    path: "/news/#{row.id}/edit"
+    title: "Link2"
+    path: "/entity2/#{item.id}/edit"
 
+```
+
+* variables will be evaluated in the context of block.
+
+use block in your view:
+```
+%h1 News
+
+- news.each do |item|
+  =block 'news/newsitem', item: item
+```
+
+Links to edit data for the blocks:
+```
+/admin/news/2/edit
 ```
