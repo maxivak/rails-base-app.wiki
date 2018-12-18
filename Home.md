@@ -24,6 +24,13 @@
 * [Checklist](checklist)
 
 
+## Admin area
+* [Resources](admin-area-resources)
+* [Customize Admin area main menu](admin-area-main-menu)
+* [Site editing](admin-site-editing)
+
+
+
 # Maintenance
 
 * [Maintenance](maintenance)
@@ -50,22 +57,19 @@
 
 
 ## Customization
-* [Main menu](custom-main-menu)
+
 * [Controllers with OptimaCMS](controllers)
 * [Routes](routes)
 
 
 
 
-## Admin area
-* [Resources](admin-area-resources)
-* [Customize Admin area main menu](admin-area-main-menu)
 
-## Gems for CMS
+# Gems for CMS
 * [Gems for OptimaCMS](plugins-list)
 
 
-## For Developers
+# For Developers
 
 * [How it works. For developers](how-dev)
 * [Create modules for OptimaCMS](modules-create)
